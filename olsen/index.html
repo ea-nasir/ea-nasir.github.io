@@ -1,121 +1,303 @@
 <!doctype html>
-<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#093e33">
-<meta name="description" content="Lær at spille Olsen med familien Bergendorffs regler. Prøv din første tur, se kortkombinationer, og slå specialkort og point op undervejs.">
-<title>Olsen · Spilleregler</title>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fcfaf5">
+<meta name="description" content="Sådan spiller vi Olsen i familien Bergendorff. Lær din første tur, se eksempler med kort, og slå særregler og point op undervejs.">
+<title>Olsen · Familien Bergendorffs spilleregler</title>
 <style>
-*{box-sizing:border-box}html{scroll-padding-top:72px}body{margin:0;background:#faf7ef;color:#192f2b;font:17px/1.55 system-ui,sans-serif}
-header,.felt{background:radial-gradient(ellipse at 68% 30%,#216552,transparent 65%),#0a4035;color:#fff9e9}
-.wrap,main{max-width:820px;margin:auto;padding:0 22px}
-header .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:42px}
-h1,h2,h3{font-family:Georgia,serif;line-height:1.12;margin:0}h1{font-size:clamp(74px,12vw,116px);letter-spacing:-.06em}h2{font-size:clamp(31px,5vw,43px);letter-spacing:-.035em;margin-bottom:20px}h3{font-size:25px;margin:26px 0 8px}p{margin:8px 0 15px}
-small,.tag{font:bold 12px/1.4 system-ui;letter-spacing:.14em;text-transform:uppercase;color:#9e3b2e;display:block;margin-bottom:9px}
-header small,.felt small{color:#f3cf86}header p{margin:12px 0 0}
-.card{width:72px;max-width:100%;fill:#16262b;display:block;filter:drop-shadow(0 3px 2px #07191325);font-family:Georgia,'DejaVu Serif',serif;font-weight:bold;text-anchor:middle}
-.h,.d{fill:#b82732;color:#b82732}
-.fan{display:flex;margin-right:5%;transform:rotate(8deg)}.fan svg{width:clamp(70px,13vw,114px);transform-origin:50% 95%;margin-left:-46px}.fan svg:first-child{transform:rotate(-25deg)}.fan svg:last-child{transform:rotate(23deg)}
-nav{position:sticky;top:0;background:#faf7effa;border-bottom:1px solid #d5d3c7;z-index:3}
-nav .wrap{display:flex;justify-content:space-between;gap:6px}a{color:#104c40;font-weight:700;text-decoration-thickness:1px;text-underline-offset:4px}nav a{font-size:15px;text-decoration:none;padding:15px 0}nav a:hover,nav a:focus{text-decoration:underline}
-section{padding:36px 0;border-bottom:1px solid #c9cabc}
-.felt,aside{padding:21px;border-radius:14px;margin:20px 0}aside{background:#eee8d8;border-left:4px solid #be862c;border-radius:0 10px 10px 0}
-.row{display:flex;gap:12px;align-items:center;justify-content:center}.row svg{min-width:0}.row b{font-size:22px;color:#edce95}
-.match{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;font-size:15px}.match svg{margin:0 auto 10px}.match strong{display:block}.match div:first-child{border-right:1px solid #ffffff66}.yes{color:#bcf3cd}.no{color:#ffcbad}
-.felt p{margin:14px 0 0}.felt hr{border:none;border-top:1px solid #ffffff45;margin:20px 0}
-table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #d7d6ca}th{color:#215849}td:first-child{font-weight:bold;white-space:nowrap}
-.pair{display:flex;gap:18px;align-items:center;margin:20px 0}.pair svg{width:60px;flex:none}.pair h3{margin:0 0 6px}.pair p{margin:0}
-li{margin:7px 0}ul,ol{padding-left:23px}
-footer{padding:28px 0 60px}summary{cursor:pointer;font-weight:bold;padding:10px 0}details{border-bottom:1px solid #d7d6ca}
-@media(max-width:600px){body{font-size:16px}.wrap,main{padding-inline:16px}header .wrap{padding-block:26px}header p{font-size:14px;max-width:160px}header small{font-size:10px}.fan{margin-right:6%}.fan svg{width:18vw;margin-left:-9vw}nav a{font-size:clamp(11px,3.4vw,14px)}.row{gap:4px}.row b{font-size:16px}.felt{padding:15px 10px}.match{font-size:12px;gap:6px}.match svg{width:86%}td,th{font-size:14px;padding:9px 5px}.pair{gap:12px}.pair svg{width:48px}section{padding:26px 0}}
-@media print{nav,footer{display:none}body{font-size:11pt}*{print-color-adjust:exact}.felt,aside,.pair,tr{break-inside:avoid}h2,h3{break-after:avoid}details::details-content{content-visibility:visible}}
+:root{--ink:#172e29;--green:#095545;--paper:#fcfaf5;--red:#a43429;--muted:#52645e;--line:#dedfd6;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+a,summary,button{color:var(--green);cursor:pointer}
+a{text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover,summary:hover{color:var(--red)}
+:focus-visible{outline:3px solid #bd7825;outline-offset:3px}
+button{font:inherit;background:none;border:0;padding:0}
+header,.layout{width:90%;max-width:1020px;margin:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;font-size:15px}
+header{height:74px}
+header a,footer a,nav a{text-decoration:none}
+.back,.quick{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.back svg,.quick svg{width:18px;height:18px;margin-right:8px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.layout{display:grid;grid-template-columns:215px minmax(0,670px);column-gap:8%;padding:35px 0 0}
+main{min-width:0}
+nav{position:sticky;top:38px;align-self:start;padding-top:10px}
+nav a{display:block;color:var(--muted);font-size:15px;padding:8px 0}
+nav span,.number{font:italic 17px var(--serif);color:var(--red);margin-right:13px;font-variant-numeric:tabular-nums}
+nav a[aria-current]{color:var(--green);font-weight:bold}
+nav .links{padding-top:10px}
 
-header{background:radial-gradient(ellipse at 74% 40%,#236452 0%,transparent 53%),#093e33;overflow:hidden}
-header .wrap{display:block;padding-block:0;max-width:920px}
-.mast,.actions,.title,.stats,footer{display:flex;align-items:center;justify-content:space-between}
-.mast{padding:19px 0;border-bottom:1px solid #ffffff38;font-size:14px}
-header a{color:inherit;text-decoration:none}
-.mast a:hover{text-decoration:underline}
-.mast span{color:#ecc980;font-family:Georgia,serif;font-size:19px;letter-spacing:4px}
-.title{padding:44px 0 24px}
-h1{font-size:clamp(86px,14vw,144px);font-weight:normal;line-height:1}
-header small{margin:0}
-.fan{position:relative;display:block;width:34%;margin:0 3% 0 0;aspect-ratio:1.55;transform:none}
-.fan .card{position:absolute;margin:0;width:42%;left:29%;top:4%;transform-origin:50% 100%;filter:drop-shadow(0 5px 5px #04272066)}
-.fan svg:nth-child(1){transform:translateX(-46%) rotate(-22deg)}
-.fan svg:nth-child(2){transform:translateX(-14%) translateY(-7%) rotate(-7deg)}
-.fan svg:nth-child(3){transform:translateX(16%) translateY(-7%) rotate(8deg)}
-.fan svg:nth-child(4){transform:translateX(47%) rotate(23deg)}
-header p{max-width:650px;font-size:clamp(18px,2.4vw,22px);line-height:1.52;color:#fff9eb;margin:0}
-.actions{justify-content:flex-start;gap:26px;margin:26px 0 34px;font-size:16px}
-.actions a:first-child{background:#ffdf9a;color:#17392c;border-radius:30px;padding:12px 22px}
-.actions a:last-child{text-decoration:underline}
-.actions a:hover{color:#fff;background:#286856}
-.stats{border-top:1px solid #ffffff38;padding:18px 0;color:#ffefcd;font-size:15px;gap:6px}
-.stats i{font-size:10px;color:#edc881}
-#opslag{background:#f0ebdd;padding:0 20px;border-radius:12px;border:1px solid #e0d8c3;margin:26px 0 0}
-#opslag summary{padding:16px 0}
-#opslag td{white-space:normal}
-#opslag td:first-child{width:26%}
-summary{color:#164d40}
-section{padding:44px 0}
-h2{font-weight:normal}
-:focus-visible{outline:3px solid #c78127;outline-offset:4px}
-.coins{display:flex;align-items:center;gap:7px;margin:20px 0 14px}
-.coins i{width:32px;height:32px;border-radius:50%;background:#ffe5a7;box-shadow:0 2px #a76b22,inset 0 0 0 3px #f1c36d;border:1px solid #a76b22;display:grid;place-items:center;color:#8f5617;font:bold 17px Georgia}
-.coins span{font-size:14px;margin-left:6px}
-.try{text-align:center;padding:24px 14px}
-.try .card{width:clamp(50px,16vw,83px);margin:auto}
-.try .options{display:flex;align-items:center;justify-content:center;gap:clamp(6px,3vw,26px);margin:24px 0 20px}
-.options label{cursor:pointer;position:relative;border-radius:7px}
-.options input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
-.options label:focus-within,.options label:has(:checked){outline:3px solid #ffdc8a;outline-offset:3px;transform:translateY(-5px)}
-.try .result{display:none}
-.try:has(input:checked) .hint{display:none}
-.try:has(#pick1:checked) .a1,.try:has(#pick2:checked) .a2,.try:has(#pick3:checked) .a3,.try:has(#pick4:checked) .a4{display:block}
-.try .feedback{min-height:3.3em;font-size:16px}
-.try strong{color:#ffe09f}
-.try summary{color:#fff9e9;font-size:14px}
-.try details{border:0}
-.try .tablecard{display:flex;gap:20px;align-items:center;justify-content:center;text-align:left}
-.try .tablecard svg{margin:0}
-.try .tablecard small{margin:0 0 4px}
-@media(max-width:600px){
-.mast{font-size:13px;padding:13px 0}
-.title{padding:33px 0 23px}
-header p{font-size:17px;max-width:none}
-h1{font-size:clamp(64px,18vw,93px)}
-header small{letter-spacing:.1em;font-size:10px}
-.fan{width:36%}
-.actions{gap:18px;font-size:14px;margin:22px 0 26px}
-.actions a:first-child{padding:11px 16px}
-.stats{font-size:clamp(11px,3.2vw,14px);padding:14px 0}
-.stats i{font-size:7px}
-section{padding:30px 0}
+nav details:not([open])>.links{display:block}
+small{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--serif);font-weight:normal;letter-spacing:-.04em;line-height:1.08;text-wrap:balance}
+h1{font-size:92px;color:#0b4538;letter-spacing:-.065em}
+h2{font-size:38px;margin-bottom:16px}
+h3{margin:23px 0 5px;font-size:18px;line-height:1.4}
+p+p{margin-top:12px}
+.intro{font:22px/1.48 var(--serif);margin-top:15px;max-width:56ch;color:#374f47}
+.title{display:flex;align-items:center}
+.emblem{width:78px;margin:6px 0 0 26px;flex:none}
+section{margin-top:46px;scroll-margin-top:28px}
+.number{display:inline-block;font-size:21px;vertical-align:middle;letter-spacing:0}
+li{margin:6px 0;padding-left:4px}
+li::marker{font-weight:bold;color:var(--green)}
+ol,ul{padding-left:22px;margin:10px 0 15px}
+details{font-size:16px}
+main details{border-bottom:1px solid var(--line)}
+main details:first-of-type{margin-top:16px}
+summary{display:flex;align-items:center;justify-content:space-between;list-style:none;padding:13px 0;line-height:1.45;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'';flex:none;width:9px;height:9px;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;transform:rotate(45deg);margin:0 6px 4px 20px}
+details[open]>summary:after{transform:rotate(225deg);margin-bottom:-4px}
+main details[open]>summary{color:var(--ink)}
+.answer{padding:0 20px 17px 0;color:#3c514b}
+#opslag{margin-top:36px;border:1px solid #cddbd1;background:#eff4ed;padding:0 20px;border-radius:12px;scroll-margin-top:80px}
+#opslag summary{padding:17px 0}
+#opslag p{margin:12px 0 17px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:9px 5px;border-bottom:1px solid #d6ddd4;vertical-align:top}
+th{font-size:13px;color:var(--muted)}
+td:first-child{font-weight:600}
+td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#opslag td:first-child{min-width:5em}
+.card{width:72px;display:block;flex:none;fill:#172723;filter:drop-shadow(0 2px 2px #001c1a22);font:bold 1em Georgia,'DejaVu Serif',serif;text-anchor:middle}
+.h,.d{fill:#b72c31;color:#a52e28}
+.felt{border-radius:16px;background:radial-gradient(ellipse at 50% 20%,#216757,#0a493d);color:#fffdf5;margin:20px 0;padding:24px;text-align:center}
+.felt small{color:#f9dea1;display:block;margin-bottom:14px}
+.row,.pairs,.options{display:flex;align-items:center;justify-content:center}
+.row .card{min-width:0;flex:0 1 74px;margin:0 1.3%}
+.row b{color:#f8d895;font-family:'DejaVu Sans',sans-serif;font-weight:400}
+.felt p{margin:16px auto 0;font-size:16px;max-width:48ch}
+.pairs{justify-content:flex-start;margin:22px 0}
+.pairs .card{width:54px;margin-right:16px}
+.pairs h3{margin:0 0 4px}
+.options button{margin:0 2%;border-radius:6px}
+.options button[aria-pressed=true]{outline:3px solid #ffdc8d;outline-offset:3px;transform:translateY(-4px)}
+.options button:focus-visible{outline:3px solid white;outline-offset:4px}
+.options button:hover{transform:translateY(-4px)}
+.options .card{width:76px}
+.example{display:flex;justify-content:center;align-items:center;margin-bottom:22px}
+.example .card{margin-right:18px;width:62px}
+.example div{text-align:left}
+.example small{margin-bottom:2px}
+.felt .feedback{min-height:3.2em;margin-top:20px}
+.felt .feedback strong{color:#ffe29e}
+.call{border-left:3px solid #c49049;padding-left:16px;margin:20px 0}
+footer{padding:33px 0 54px}
+@media(min-width:801px){nav summary{display:none!important}}
+@media(max-width:800px){
+header,.layout{max-width:660px}
+header{height:56px;font-size:14px}
+.layout{display:flex;flex-direction:column;padding:0}
+nav{order:0;top:0;background:var(--paper);padding:0;width:100%;z-index:5;position:sticky}
+nav summary{padding:10px 1px;min-height:44px;font-size:15px}
+nav details{border-bottom:1px solid var(--line)}
+nav .links{padding:0 2px 12px;max-height:65vh;overflow:auto}
+nav a{padding:10px 0}
+nav small,nav details:not([open])>.links{display:none}
+main{width:100%;padding-top:23px}
+section{scroll-margin-top:65px;margin-top:36px}
+h1{font-size:72px}
+h2{font-size:33px}
+.emblem{width:62px;margin-left:20px}
+.intro{font-size:20px;line-height:1.43;margin-top:12px}
+body{font-size:16px;line-height:1.55}
+h3{font-size:17px}
+.felt{padding:20px 12px}
+.options .card{width:16vw;max-width:75px}
+.pairs .card{width:45px;margin-right:10px}
 #opslag{padding:0 12px}
-.try .feedback{min-height:4.7em;font-size:15px}
-footer{font-size:14px}
+#opslag table{font-size:14px}
+.felt .feedback{min-height:4.7em;font-size:15px}
 }
-@media print{.actions,.mast,.options input,.hint{display:none}.title{padding:8px 0}header p{font-size:12pt}.fan{width:20%}section{padding:16px 0}}
-</style></head>
-<body id="top"><header>
-  <div class="wrap">
-    <div class="mast"><a href="../">← Jesper Bergendorff</a><span aria-hidden="true">♠ ♥ ♦ ♣</span></div>
-    <div class="title">
-      <div><small>Familiens spilleregler</small><h1>Olsen</h1></div>
-      <div class="fan" aria-hidden="true"><svg class="card h" viewBox="0 0 100 142" role="img" aria-label="Hjerter es"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">E</text><text x="15" y="41" font-size="19">♥</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">E</text><text x="15" y="41" font-size="19">♥</text></g><text x="50" y="91.13" font-size="61">♥</text></svg><svg class="card s" viewBox="0 0 100 142" role="img" aria-label="Spar 3"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">3</text><text x="15" y="41" font-size="19">♠</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">3</text><text x="15" y="41" font-size="19">♠</text></g><text x="50" y="44.57" font-size="29">♠</text><text x="50" y="80.57" font-size="29">♠</text><text x="50" y="116.57" font-size="29">♠</text></svg><svg class="card c" viewBox="0 0 100 142" role="img" aria-label="Klør konge"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">K</text><text x="15" y="41" font-size="19">♣</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">K</text><text x="15" y="41" font-size="19">♣</text></g><path d="M25 51L39 62L50 42L61 62L75 51L68 78H32Z M32 81H68V86H32Z" fill="#bb8127"/><text x="50" y="110.24" font-size="28">♣</text></svg><svg class="card d" viewBox="0 0 100 142" role="img" aria-label="Ruder 8"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">8</text><text x="15" y="41" font-size="19">♦</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">8</text><text x="15" y="41" font-size="19">♦</text></g><text x="34" y="33.59" font-size="23">♦</text><text x="34" y="78.59" font-size="23">♦</text><text x="34" y="123.59" font-size="23">♦</text><text x="66" y="33.59" font-size="23">♦</text><text x="66" y="78.59" font-size="23">♦</text><text x="66" y="123.59" font-size="23">♦</text><text x="50" y="55.59" font-size="23">♦</text><text x="50" y="101.59" font-size="23">♦</text></svg></div>
-    </div>
-    <p>Hver jul spiller vi Olsen i min familie. Vi har endda et trofæ på højkant.</p>
-    <p style="margin-top:12px">Kender du UNO, har du et forspring. Her spiller vi med helt almindelige kort, og med lidt held kan du lægge fire af dine fem kort i én tur. Bare husk at sige »Olsen«, før du lægger det sidste!</p>
-    <div class="actions"><a href="#start">Lær spillet ↓</a><a href="#opslag">Se huskesedlen</a></div>
-    <div class="stats"><span>2–6 spillere</span><i>♦</i><span>52 kort</span><i>♦</i><span>5 kort hver</span><i>♦</i><span>3 liv hver</span></div>
-  </div>
+@media(max-width:370px){header{font-size:13px}.back svg,.quick svg{margin-right:4px;width:15px}h2{font-size:29px}.pairs .card{width:38px}}
+@media print{header,nav,footer{display:none}.layout{display:block;width:100%;padding:0}body{font-size:11pt;background:white}section{margin-top:20px}.felt,.pairs,details,tr{break-inside:avoid}h2,h3{break-after:avoid}.felt{print-color-adjust:exact;-webkit-print-color-adjust:exact}summary:after{display:none}}
+</style>
+</head>
+<body id="top">
+<header>
+<a class="back" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>Jesper Bergendorff</a>
+<a class="quick" href="#opslag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Huskeseddel</a>
 </header>
-<nav><div class="wrap"><a href="#start">Start</a><a href="#tur">Din tur</a><a href="#kaeder">Kæder</a><a href="#straf">Strafkort</a><a href="#spar">Spar 3</a><a href="#point">Point</a></div></nav>
+<div class="layout">
+<nav aria-label="Indhold">
+<small>Spilleregler</small>
+<details id="menu" open>
+<summary>Indhold</summary>
+<div class="links">
+<a href="#start"><span>01</span>Kom i gang</a>
+<a href="#tur"><span>02</span>Din tur</a>
+<a href="#kaeder"><span>03</span>Konger og esser</a>
+<a href="#straf"><span>04</span>Strafkort</a>
+<a href="#spar"><span>05</span>Spar 3</a>
+<a href="#point"><span>06</span>Olsen og point</a>
+<a href="#opslag"><span>+</span>Huskeseddel</a>
+</div></details>
+</nav>
 <main>
+<div class="title"><h1>Olsen</h1>
+<svg class="emblem" viewBox="0 0 104 94" aria-hidden="true">
+<g transform="rotate(-16 37 53)"><rect x="11" y="13" width="53" height="73" rx="5" fill="#115446"/><rect x="15" y="17" width="45" height="65" rx="3" fill="none" stroke="#f6ddab"/><path d="M37 24l16 25-16 25-16-25Z" fill="none" stroke="#f6ddab"/></g>
+<g transform="rotate(13 64 48)"><rect x="37" y="7" width="54" height="76" rx="5" fill="#fffdf8" stroke="#234a40" stroke-width="1.5"/><path d="M64 63C58 56 46 49 46 39a9.5 9.5 0 0 1 18-4 9.5 9.5 0 0 1 18 4c0 10-12 17-18 24Z" fill="#bd382e"/><text x="42" y="22" font-family="Georgia,serif" font-size="14" fill="#ad3028">E</text><text x="42" y="22" transform="rotate(180 64 45)" font-family="Georgia,serif" font-size="14" fill="#ad3028">E</text></g>
+</svg></div>
+<p class="intro">Hver jul spiller vi Olsen i min familie. Vi har endda et trofæ på højkant. Kender du UNO, har du et forspring. I Olsen kan du lægge fire kort på én tur og stadig tabe på det sidste.</p>
+
+<section id="start">
+<h2><span class="number">01</span>Kom i gang</h2>
+<p>I kan være 2–6 spillere. Find et almindeligt spil kort uden jokere og tre mønter til hver.</p>
+<ol>
+<li>Giv hver spiller <strong>fem kort</strong>. Resten lægges med bagsiden opad i en trækbunke.</li>
+<li>Vend det øverste kort, og læg det ved siden af. Det er starten på spillebunken.</li>
+<li>Spilleren til venstre for kortgiveren starter. Spil med uret.</li>
+</ol>
+<h3>Hvad går det ud på?</h3>
+<p>Kom af med dine kort før de andre. Når den første spiller lægger sit sidste kort, slutter runden. Det kalder vi at <strong>lukke</strong>. Den, der har flest <a href="#point">point på hånden</a>, taber runden og betaler én mønt. Har flere det højeste pointtal, betaler de hver én mønt.</p>
+<p>Når du har betalt din sidste mønt, er du på <strong>gratistrunden</strong>. Taber du igen, er du ude. Den sidste spiller tilbage vinder spillet.</p>
+<details>
+<summary>Hvem giver kort i næste runde?</summary>
+<div class="answer">Kortgivningen går én plads med uret for hver runde. Spring spillere over, der er ude af spillet.</div>
+</details>
+<details>
+<summary>Hvad hvis det første kort er et specialkort?</summary>
+<div class="answer">En 2’er eller ruder 5 giver første spiller en <a href="#straf">straf</a>, som kan pareres. Ved en 8’er vælger første spiller kulør. På en konge eller et es må første spiller lægge hvad som helst. Spar 3 og hjerter 5 fungerer som almindelige kort.</div>
+</details>
+</section>
+
+<section id="tur">
+<h2><span class="number">02</span>Din tur</h2>
+<p>På en almindelig tur kan du enten spille et kort eller trække ét. Er der en <a href="#straf">straf</a> på vej til dig, skal du tage stilling til den først.</p>
+<h3>Spil fra hånden</h3>
+<p>Læg et kort, der har samme <strong>kulør</strong> (hjerter, spar, ruder eller klør) eller samme <strong>værdi</strong> som det øverste kort i spillebunken. Så går turen videre.</p>
+<div class="felt">
+<div class="example"><svg class="card h" viewBox="0 0 100 142" role="img" aria-label="Hjerter 10"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="17">10</text><text x="15" y="41" font-size="19">♥</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="17">10</text><text x="15" y="41" font-size="19">♥</text></g><text x="34" y="33.59" font-size="23">♥</text><text x="34" y="63.59" font-size="23">♥</text><text x="34" y="93.59" font-size="23">♥</text><text x="34" y="123.59" font-size="23">♥</text><text x="66" y="33.59" font-size="23">♥</text><text x="66" y="63.59" font-size="23">♥</text><text x="66" y="93.59" font-size="23">♥</text><text x="66" y="123.59" font-size="23">♥</text><text x="50" y="48.59" font-size="23">♥</text><text x="50" y="108.59" font-size="23">♥</text></svg><div><small>På bordet</small><strong>Hjerter 10</strong></div></div>
+<div class="options" role="group" aria-label="Vælg et kort at lægge på hjerter 10">
+<button type="button" aria-pressed="false" aria-label="Ruder 4" data-answer="Ruder og hjerter er begge røde, men de er to forskellige kulører. Prøv igen."><svg class="card d" viewBox="0 0 100 142" role="img" aria-label="Ruder 4"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">4</text><text x="15" y="41" font-size="19">♦</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">4</text><text x="15" y="41" font-size="19">♦</text></g><text x="34" y="33.59" font-size="23">♦</text><text x="34" y="123.59" font-size="23">♦</text><text x="66" y="33.59" font-size="23">♦</text><text x="66" y="123.59" font-size="23">♦</text></svg></button>
+<button type="button" aria-pressed="false" aria-label="Spar 10" data-answer="Ja! Spar 10 passer, fordi begge kort er 10’ere."><svg class="card s" viewBox="0 0 100 142" role="img" aria-label="Spar 10"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="17">10</text><text x="15" y="41" font-size="19">♠</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="17">10</text><text x="15" y="41" font-size="19">♠</text></g><text x="34" y="33.59" font-size="23">♠</text><text x="34" y="63.59" font-size="23">♠</text><text x="34" y="93.59" font-size="23">♠</text><text x="34" y="123.59" font-size="23">♠</text><text x="66" y="33.59" font-size="23">♠</text><text x="66" y="63.59" font-size="23">♠</text><text x="66" y="93.59" font-size="23">♠</text><text x="66" y="123.59" font-size="23">♠</text><text x="50" y="48.59" font-size="23">♠</text><text x="50" y="108.59" font-size="23">♠</text></svg></button>
+<button type="button" aria-pressed="false" aria-label="Hjerter 4" data-answer="Ja! Hjerter 4 passer, fordi begge kort er hjerter."><svg class="card h" viewBox="0 0 100 142" role="img" aria-label="Hjerter 4"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">4</text><text x="15" y="41" font-size="19">♥</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">4</text><text x="15" y="41" font-size="19">♥</text></g><text x="34" y="33.59" font-size="23">♥</text><text x="34" y="123.59" font-size="23">♥</text><text x="66" y="33.59" font-size="23">♥</text><text x="66" y="123.59" font-size="23">♥</text></svg></button>
+<button type="button" aria-pressed="false" aria-label="Klør 7" data-answer="Klør 7 er hverken en hjerter eller en 10’er. Prøv igen."><svg class="card c" viewBox="0 0 100 142" role="img" aria-label="Klør 7"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">7</text><text x="15" y="41" font-size="19">♣</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">7</text><text x="15" y="41" font-size="19">♣</text></g><text x="34" y="33.59" font-size="23">♣</text><text x="34" y="78.59" font-size="23">♣</text><text x="34" y="123.59" font-size="23">♣</text><text x="66" y="33.59" font-size="23">♣</text><text x="66" y="78.59" font-size="23">♣</text><text x="66" y="123.59" font-size="23">♣</text><text x="50" y="55.59" font-size="23">♣</text></svg></button>
+</div>
+<p class="feedback" aria-live="polite">Hvilket kort kan du lægge? Tryk på et kort for at prøve.</p>
+</div>
+<h3>Træk fra bunken</h3>
+<p>Hold det trukne kort adskilt fra din hånd. Du kan spille det direkte, hvis det passer, eller tage det op på hånden. <strong>Så snart det er på hånden, er din tur slut.</strong></p>
+<div class="pairs"><svg class="card c" viewBox="0 0 100 142" role="img" aria-label="Klør 8"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">8</text><text x="15" y="41" font-size="19">♣</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">8</text><text x="15" y="41" font-size="19">♣</text></g><text x="34" y="33.59" font-size="23">♣</text><text x="34" y="78.59" font-size="23">♣</text><text x="34" y="123.59" font-size="23">♣</text><text x="66" y="33.59" font-size="23">♣</text><text x="66" y="78.59" font-size="23">♣</text><text x="66" y="123.59" font-size="23">♣</text><text x="50" y="55.59" font-size="23">♣</text><text x="50" y="101.59" font-size="23">♣</text></svg><div><h3>8’ere skifter kulør</h3><p>En 8’er passer på alt, medmindre du er ramt af en straf. Vælg den kulør, næste spiller skal følge, og giv turen videre.</p></div></div>
+<details>
+<summary>Hvilke kort passer i eksemplet?</summary>
+<div class="answer">Du kan lægge spar 10, fordi værdien passer, eller hjerter 4, fordi kuløren passer. Vælg ét af dem.</div>
+</details>
+<details>
+<summary>Må jeg trække, selvom jeg kan spille?</summary>
+<div class="answer">Ja. Du må også beholde et spilbart kort, du lige har trukket. Efter du har trukket, må du kun spille det nye kort direkte. Du kan ikke skifte mening og lægge et andet kort fra hånden.</div>
+</details>
+<details>
+<summary>Må jeg vælge samme kulør med en 8’er?</summary>
+<div class="answer">Ja, og du behøver heller ikke selv at have kort i den kulør, du vælger. Siger du »hjerter«, kan næste spiller lægge en hjerter, spille en ny 8’er eller trække.</div>
+</details>
+<details>
+<summary>Hvad hvis trækbunken løber tør?</summary>
+<div class="answer">Lad det øverste kort i spillebunken ligge. Bland resten til en ny trækbunke. Den valgte kulør gælder stadig, og en eventuel straf skal trækkes færdig.</div>
+</details>
+</section>
+
+<section id="kaeder">
+<h2><span class="number">03</span>Konger og esser</h2>
+<p>En konge eller et es giver dig lov til at spille ét ekstra kort efter eget valg. <strong>Skift mellem konge og es</strong> for at få endnu et frit valg. Du kan starte med begge dele, så længe det første kort passer.</p>
+<div class="felt">
+<small>På bordet ligger hjerter 10</small>
+<div class="row"><svg class="card h" viewBox="0 0 100 142" role="img" aria-label="Hjerter es"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">E</text><text x="15" y="41" font-size="19">♥</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">E</text><text x="15" y="41" font-size="19">♥</text></g><text x="50" y="91.13" font-size="61">♥</text></svg><svg class="card c" viewBox="0 0 100 142" role="img" aria-label="Klør es"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">E</text><text x="15" y="41" font-size="19">♣</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">E</text><text x="15" y="41" font-size="19">♣</text></g><text x="50" y="91.13" font-size="61">♣</text></svg><svg class="card s" viewBox="0 0 100 142" role="img" aria-label="Spar konge"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">K</text><text x="15" y="41" font-size="19">♠</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">K</text><text x="15" y="41" font-size="19">♠</text></g><path d="M25 51L39 62L50 42L61 62L75 51L68 78H32Z M32 81H68V86H32Z" fill="#bb8127"/><text x="50" y="110.24" font-size="28">♠</text></svg><svg class="card d" viewBox="0 0 100 142" role="img" aria-label="Ruder 8"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">8</text><text x="15" y="41" font-size="19">♦</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">8</text><text x="15" y="41" font-size="19">♦</text></g><text x="34" y="33.59" font-size="23">♦</text><text x="34" y="78.59" font-size="23">♦</text><text x="34" y="123.59" font-size="23">♦</text><text x="66" y="33.59" font-size="23">♦</text><text x="66" y="78.59" font-size="23">♦</text><text x="66" y="123.59" font-size="23">♦</text><text x="50" y="55.59" font-size="23">♦</text><text x="50" y="101.59" font-size="23">♦</text></svg><svg class="card c" viewBox="0 0 100 142" role="img" aria-label="Klør 9"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">9</text><text x="15" y="41" font-size="19">♣</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">9</text><text x="15" y="41" font-size="19">♣</text></g><text x="34" y="33.59" font-size="23">♣</text><text x="34" y="63.59" font-size="23">♣</text><text x="34" y="93.59" font-size="23">♣</text><text x="34" y="123.59" font-size="23">♣</text><text x="66" y="33.59" font-size="23">♣</text><text x="66" y="63.59" font-size="23">♣</text><text x="66" y="93.59" font-size="23">♣</text><text x="66" y="123.59" font-size="23">♣</text><text x="50" y="78.59" font-size="23">♣</text></svg></div>
+<p>Du har fem kort. Start med hjerter es, og brug så kongen til at binde de to esser sammen.</p>
+<small style="margin-top:24px">Spil disse fire kort i rækkefølge</small>
+<div class="row"><svg class="card h" viewBox="0 0 100 142" role="img" aria-label="Hjerter es"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">E</text><text x="15" y="41" font-size="19">♥</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">E</text><text x="15" y="41" font-size="19">♥</text></g><text x="50" y="91.13" font-size="61">♥</text></svg><b>→</b><svg class="card s" viewBox="0 0 100 142" role="img" aria-label="Spar konge"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">K</text><text x="15" y="41" font-size="19">♠</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">K</text><text x="15" y="41" font-size="19">♠</text></g><path d="M25 51L39 62L50 42L61 62L75 51L68 78H32Z M32 81H68V86H32Z" fill="#bb8127"/><text x="50" y="110.24" font-size="28">♠</text></svg><b>→</b><svg class="card c" viewBox="0 0 100 142" role="img" aria-label="Klør es"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">E</text><text x="15" y="41" font-size="19">♣</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">E</text><text x="15" y="41" font-size="19">♣</text></g><text x="50" y="91.13" font-size="61">♣</text></svg><b>→</b><svg class="card c" viewBox="0 0 100 142" role="img" aria-label="Klør 9"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">9</text><text x="15" y="41" font-size="19">♣</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">9</text><text x="15" y="41" font-size="19">♣</text></g><text x="34" y="33.59" font-size="23">♣</text><text x="34" y="63.59" font-size="23">♣</text><text x="34" y="93.59" font-size="23">♣</text><text x="34" y="123.59" font-size="23">♣</text><text x="66" y="33.59" font-size="23">♣</text><text x="66" y="63.59" font-size="23">♣</text><text x="66" y="93.59" font-size="23">♣</text><text x="66" y="123.59" font-size="23">♣</text><text x="50" y="78.59" font-size="23">♣</text></svg></div>
+<p>Hjerter es matcher kuløren. Spar konge og klør es forlænger kæden. Til sidst vælger du klør 9.</p>
+</div>
+<div class="pairs"><svg class="card d" viewBox="0 0 100 142" role="img" aria-label="Ruder 8"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">8</text><text x="15" y="41" font-size="19">♦</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">8</text><text x="15" y="41" font-size="19">♦</text></g><text x="34" y="33.59" font-size="23">♦</text><text x="34" y="78.59" font-size="23">♦</text><text x="34" y="123.59" font-size="23">♦</text><text x="66" y="33.59" font-size="23">♦</text><text x="66" y="78.59" font-size="23">♦</text><text x="66" y="123.59" font-size="23">♦</text><text x="50" y="55.59" font-size="23">♦</text><text x="50" y="101.59" font-size="23">♦</text></svg><div><strong>Nu har du kun ruder 8 tilbage.</strong> Den er nem at komme af med, men tæller hele 25 point, hvis en anden lukker først.</div></div>
+<details>
+<summary>Må jeg lægge to konger eller to esser i træk?</summary>
+<div class="answer">Ja. Efter den anden konge eller det andet es slutter din tur, også selvom du har flere kort, der passer.</div>
+</details>
+<details>
+<summary>Hvad hvis der allerede ligger en konge eller et es?</summary>
+<div class="answer">Du må spille hvad som helst. Du kan også starte en ny kæde med en konge, selvom den forrige spiller sluttede med en konge.</div>
+</details>
+<details>
+<summary>Kan jeg starte en kæde med et kort, jeg lige har trukket?</summary>
+<div class="answer">Ja. Spiller du den trukne konge eller det trukne es direkte, kan du fortsætte kæden med kort fra hånden.</div>
+</details>
+<details>
+<summary>Virker et specialkort sidst i kæden?</summary>
+<div class="answer">Ja. Slutter du fx kæden med en 2’er, får næste spiller to strafkort. Lukker du runden med den, bortfalder straffen.</div>
+</details>
+</section>
+
+<section id="straf">
+<h2><span class="number">04</span>Strafkort</h2>
+<p>Du kan enten parere med det rette kort eller <strong>trække hele straffen og miste din tur</strong>. Du må gerne tage straffen, selvom du kan parere.</p>
+<h3>2’ere lægges sammen</h3>
+<p>En 2’er giver næste spiller to strafkort. Kun en ny 2’er kan sende straffen videre, og hver 2’er lægger to kort til.</p>
+<div class="felt"><div class="row"><svg class="card h" viewBox="0 0 100 142" role="img" aria-label="Hjerter 2"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">2</text><text x="15" y="41" font-size="19">♥</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">2</text><text x="15" y="41" font-size="19">♥</text></g><text x="50" y="49.57" font-size="29">♥</text><text x="50" y="111.57" font-size="29">♥</text></svg><b>→</b><svg class="card c" viewBox="0 0 100 142" role="img" aria-label="Klør 2"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">2</text><text x="15" y="41" font-size="19">♣</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">2</text><text x="15" y="41" font-size="19">♣</text></g><text x="50" y="49.57" font-size="29">♣</text><text x="50" y="111.57" font-size="29">♣</text></svg><b>→</b><svg class="card d" viewBox="0 0 100 142" role="img" aria-label="Ruder 2"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">2</text><text x="15" y="41" font-size="19">♦</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">2</text><text x="15" y="41" font-size="19">♦</text></g><text x="50" y="49.57" font-size="29">♦</text><text x="50" y="111.57" font-size="29">♦</text></svg></div><p>Tre spillere lægger hver en 2’er. Den næste skal trække seks kort eller sende otte videre med den sidste 2’er.</p></div>
+<div class="pairs"><svg class="card d" viewBox="0 0 100 142" role="img" aria-label="Ruder 5"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">5</text><text x="15" y="41" font-size="19">♦</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">5</text><text x="15" y="41" font-size="19">♦</text></g><text x="34" y="33.59" font-size="23">♦</text><text x="34" y="123.59" font-size="23">♦</text><text x="66" y="33.59" font-size="23">♦</text><text x="66" y="123.59" font-size="23">♦</text><text x="50" y="78.59" font-size="23">♦</text></svg><svg class="card h" viewBox="0 0 100 142" role="img" aria-label="Hjerter 5"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">5</text><text x="15" y="41" font-size="19">♥</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">5</text><text x="15" y="41" font-size="19">♥</text></g><text x="34" y="33.59" font-size="23">♥</text><text x="34" y="123.59" font-size="23">♥</text><text x="66" y="33.59" font-size="23">♥</text><text x="66" y="123.59" font-size="23">♥</text><text x="50" y="78.59" font-size="23">♥</text></svg><div><h3>Ruder 5 og hjerter 5</h3><p>Ruder 5 giver fem strafkort. Kun hjerter 5 kan ophæve straffen. Spiller du den, går turen videre som efter en almindelig hjerter 5.</p></div></div>
+<details>
+<summary>Må jeg spille en 8’er eller vise spar 3?</summary>
+<div class="answer">Nej. Du kan kun svare med en 2’er på en 2’er eller med hjerter 5 på ruder 5. Heller ikke en konge eller et es kan redde dig.</div>
+</details>
+<details>
+<summary>Kan jeg bruge et af de kort, jeg trækker som straf?</summary>
+<div class="answer">Nej. Du må hverken trække ét kort for at lede efter et modsvar eller spille et af strafkortene. Du må vente til din næste tur.</div>
+</details>
+</section>
+<section id="spar">
+<h2><span class="number">05</span>Spar 3</h2>
+<div class="pairs"><svg class="card s" viewBox="0 0 100 142" role="img" aria-label="Spar 3"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">3</text><text x="15" y="41" font-size="19">♠</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">3</text><text x="15" y="41" font-size="19">♠</text></g><text x="50" y="44.57" font-size="29">♠</text><text x="50" y="80.57" font-size="29">♠</text><text x="50" y="116.57" font-size="29">♠</text></svg><div>Er I mindst tre spillere, kan du vise spar 3 på din tur og lægge din hånd til side. De andre fortsætter uden dig. Du er sikret en plads i næste runde uden at betale.</div></div>
+<p><strong>Vis kortet ved første mulighed.</strong> Det er hele din tur, uanset hvilket kort der ligger på bordet. Du må ikke vise spar 3, hvis du er ramt af en straf.</p>
+<p>Er I kun to spillere, er spar 3 en almindelig 3’er.</p>
+<details>
+<summary>Må jeg vise spar 3, så snart jeg trækker den?</summary>
+<div class="answer">Nej, vent til din næste tur. Og hold masken! Opdager de andre, hvad du har trukket, får de pludselig meget lyst til at give dig strafkort.</div>
+</details>
+<details>
+<summary>Hvad hvis jeg bliver ramt af en straf?</summary>
+<div class="answer">Trækker du strafkortene, beholder du retten til at vise spar 3 ved næste mulighed. Det gælder også, hvis du bliver ramt flere ture i træk. Parerer du derimod straffen, mister du retten.</div>
+</details>
+<details>
+<summary>Hvad hvis jeg lader være med at vise den?</summary>
+<div class="answer">Spiller du et kort eller trækker frivilligt, mens du har spar 3, mister den sin evne resten af runden. Du kan også lægge den som en almindelig 3’er, hvis den passer. Det vil resten af bordet sikkert more sig over.</div>
+</details>
+</section>
+<section id="point">
+<h2><span class="number">06</span>Olsen og point</h2>
+<p class="call"><strong>Sig »Olsen«, før du lægger dit sidste kort.</strong> Glemmer du det, taber du runden.</p>
+<p>Runden slutter straks, så sidste kort har ingen effekt. De øvrige spillere i runden tæller pointene på hånden.</p>
+<table><thead><tr><th>Kort</th><th>Point pr. kort</th></tr></thead><tbody>
+<tr><td>Es</td><td>1</td></tr>
+<tr><td>2–7, 9 og 10</td><td>Tallet på kortet</td></tr>
+<tr><td>Knægt</td><td>11</td></tr>
+<tr><td>Dame</td><td>12</td></tr>
+<tr><td>Konge</td><td>13</td></tr>
+<tr class="d"><td>8’er</td><td><strong>25</strong></td></tr>
+</tbody></table>
+<h3>Hvem taber?</h3>
+<p>Anders lukker. Birgit har en konge og en 7’er (20 point). Christian har kun én 8’er (25 point). Christian taber, selvom han har færrest kort af de to.</p>
+<details>
+<summary>Hvad hvis flere deler sidstepladsen?</summary>
+<div class="answer">Alle med det højeste pointtal taber. Har to spillere 17 point hver og den sidste 12, betaler begge med 17 point én mønt hver. Den, der ikke kan betale, er ude af spillet.</div>
+</details>
+<details>
+<summary>Hvornår siger jeg »Olsen« i en kæde?</summary>
+<div class="answer">Du må gerne sige det, inden du starter kæden. Det skal bare være sagt, før du lægger det sidste kort. Du behøver ikke sige det, når du går ned på ét kort.</div>
+</details>
+<details>
+<summary>Hvad hvis jeg lukker med en 2’er eller ruder 5?</summary>
+<div class="answer">Ingen trækker strafkort. Det gælder også ophobede straffe. Lukker du med en 2’er oven på to andre 2’ere, bortfalder alle seks strafkort.</div>
+</details>
+</section>
 <details id="opslag">
 <summary>Huskeseddel · Specialkort og point</summary>
 <table><thead><tr><th>Kort</th><th>Hvad gør kortet?</th><th>Point</th></tr></thead><tbody>
 <tr><td>2</td><td>Næste spiller skal trække to kort. Hver ny 2’er øger straffen med to.</td><td>2</td></tr>
-<tr><td>♠ Spar 3</td><td>Vis den ved første mulighed, og slip videre. Ingen særlig evne i en duel.</td><td>3</td></tr>
+<tr><td>♠ Spar 3</td><td>Vis den ved første mulighed, og slip videre. Gælder kun med mindst tre spillere.</td><td>3</td></tr>
 <tr><td class="d">♦ Ruder 5</td><td>Næste spiller skal trække fem kort.</td><td>5</td></tr>
 <tr><td class="d">♥ Hjerter 5</td><td>Ophæv straffen fra ruder 5.</td><td>5</td></tr>
 <tr><td>8</td><td>Vælg kulør. Turen går videre.</td><td>25</td></tr>
@@ -125,87 +307,55 @@ footer{font-size:14px}
 <p><strong>Strafkort?</strong> Parér eller træk hele straffen og mist turen. Du kan ikke vise spar 3 imens.</p>
 <p><strong>Sig »Olsen«, før du lægger dit sidste kort.</strong> Runden slutter straks, og sidste kort har ingen effekt.</p>
 </details>
-<section id="start"><small>01 &nbsp; Kom godt i gang</small><h2>Sådan vinder du</h2>
-<p>I spiller flere runder. I hver runde gælder det om at komme af med alle dine kort. Når den første spiller lægger sit sidste kort, er runden slut. Det kalder vi at <strong>lukke</strong>.</p>
-<p>De andre tæller <a href="#point">pointene</a> på hånden. Alle med det højeste pointtal taber runden og betaler én mønt hver.</p>
-<div class="coins"><i aria-hidden="true">1</i><i aria-hidden="true">1</i><i aria-hidden="true">1</i><span>Tre mønter pr. spiller</span></div>
-<p>Når du har betalt din sidste mønt, er du på <strong>gratistrunden</strong>. Taber du igen, er du ude. Den sidste spiller tilbage vinder hele spillet.</p>
-<h3>Giv kort</h3>
-<ol><li>Brug et almindeligt spil kort uden jokere. Giv hver spiller fem kort.</li><li>Læg resten med bagsiden opad i en <strong>trækbunke</strong>. Vend det øverste kort ved siden af. Det er starten på <strong>spillebunken</strong>.</li><li>Spilleren til venstre for kortgiveren starter. Spil med uret. Efter hver runde går kortgivningen én plads med uret.</li></ol>
-<details><summary>Hvad hvis det første kort er et specialkort?</summary>
-<p>En 2’er eller ruder 5 giver første spiller en <a href="#straf">straf</a>, som kan pareres. Ved en 8’er vælger første spiller kulør. På en konge eller et es må første spiller lægge hvad som helst. Spar 3 og hjerter 5 er almindelige kort her.</p></details>
-</section>
-<section id="tur"><small>02 &nbsp; Din tur</small><h2>Spil et kort eller træk ét</h2>
-<p>På en almindelig tur vælger du mellem at spille et kort og at trække ét. To regler kan ændre din tur. Du kan blive ramt af <a href="#straf">strafkort</a> eller have mulighed for at <a href="#spar">vise spar 3</a>.</p>
-<h3>Spil fra hånden</h3>
-<p>Match enten <strong>kuløren</strong> (hjerter, spar, ruder eller klør) eller <strong>værdien</strong> på det øverste kort i spillebunken. Så går turen videre.</p>
-<div class="felt try">
-<div class="tablecard"><svg class="card h" viewBox="0 0 100 142" role="img" aria-label="Hjerter 10"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">10</text><text x="15" y="41" font-size="19">♥</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">10</text><text x="15" y="41" font-size="19">♥</text></g><text x="34" y="33.59" font-size="23">♥</text><text x="34" y="63.59" font-size="23">♥</text><text x="34" y="93.59" font-size="23">♥</text><text x="34" y="123.59" font-size="23">♥</text><text x="66" y="33.59" font-size="23">♥</text><text x="66" y="63.59" font-size="23">♥</text><text x="66" y="93.59" font-size="23">♥</text><text x="66" y="123.59" font-size="23">♥</text><text x="50" y="48.59" font-size="23">♥</text><text x="50" y="108.59" font-size="23">♥</text></svg><div><small>På bordet</small><strong>Hjerter 10</strong></div></div>
-<hr>
-<small>Prøv selv</small>
-<strong id="choose">Hvilket kort kan du lægge?</strong>
-<div class="options" role="radiogroup" aria-labelledby="choose">
-<label><input name="play" type="radio" id="pick1" aria-label="Ruder 4"><svg class="card d" viewBox="0 0 100 142" role="img" aria-label="Ruder 4"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">4</text><text x="15" y="41" font-size="19">♦</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">4</text><text x="15" y="41" font-size="19">♦</text></g><text x="34" y="33.59" font-size="23">♦</text><text x="34" y="123.59" font-size="23">♦</text><text x="66" y="33.59" font-size="23">♦</text><text x="66" y="123.59" font-size="23">♦</text></svg></label>
-<label><input name="play" type="radio" id="pick2" aria-label="Spar 10"><svg class="card s" viewBox="0 0 100 142" role="img" aria-label="Spar 10"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">10</text><text x="15" y="41" font-size="19">♠</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">10</text><text x="15" y="41" font-size="19">♠</text></g><text x="34" y="33.59" font-size="23">♠</text><text x="34" y="63.59" font-size="23">♠</text><text x="34" y="93.59" font-size="23">♠</text><text x="34" y="123.59" font-size="23">♠</text><text x="66" y="33.59" font-size="23">♠</text><text x="66" y="63.59" font-size="23">♠</text><text x="66" y="93.59" font-size="23">♠</text><text x="66" y="123.59" font-size="23">♠</text><text x="50" y="48.59" font-size="23">♠</text><text x="50" y="108.59" font-size="23">♠</text></svg></label>
-<label><input name="play" type="radio" id="pick3" aria-label="Hjerter 4"><svg class="card h" viewBox="0 0 100 142" role="img" aria-label="Hjerter 4"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">4</text><text x="15" y="41" font-size="19">♥</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">4</text><text x="15" y="41" font-size="19">♥</text></g><text x="34" y="33.59" font-size="23">♥</text><text x="34" y="123.59" font-size="23">♥</text><text x="66" y="33.59" font-size="23">♥</text><text x="66" y="123.59" font-size="23">♥</text></svg></label>
-<label><input name="play" type="radio" id="pick4" aria-label="Klør 7"><svg class="card c" viewBox="0 0 100 142" role="img" aria-label="Klør 7"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">7</text><text x="15" y="41" font-size="19">♣</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">7</text><text x="15" y="41" font-size="19">♣</text></g><text x="34" y="33.59" font-size="23">♣</text><text x="34" y="78.59" font-size="23">♣</text><text x="34" y="123.59" font-size="23">♣</text><text x="66" y="33.59" font-size="23">♣</text><text x="66" y="78.59" font-size="23">♣</text><text x="66" y="123.59" font-size="23">♣</text><text x="50" y="55.59" font-size="23">♣</text></svg></label>
+<footer><a href="../">Jesper Bergendorff</a><a href="#top">Til toppen</a></footer>
+</main>
 </div>
-<div class="feedback" aria-live="polite">
-<div class="hint">Tryk på et kort for at se, om det passer.</div>
-<div class="result a1"><strong>Prøv igen.</strong> Ruder og hjerter er begge røde, men de er to forskellige kulører.</div>
-<div class="result a2"><strong>Ja!</strong> Spar 10 passer, fordi begge kort er 10’ere. Kan du finde et kort mere?</div>
-<div class="result a3"><strong>Ja!</strong> Hjerter 4 passer, fordi begge kort er hjerter. Kan du finde et kort mere?</div>
-<div class="result a4"><strong>Prøv igen.</strong> Klør 7 er hverken en hjerter eller en 10’er.</div>
-</div>
-<details><summary>Vis begge løsninger</summary><p>Du kan lægge enten spar 10 eller hjerter 4. Vælg ét af dem, og giv turen videre.</p></details>
-</div>
-<h3>Træk fra bunken</h3>
-<p>Du må gerne trække, selvom du kan spille. Hold kortet adskilt fra hånden. Spil det straks, hvis det passer, eller behold det og giv turen videre.</p>
-<p><strong>Når du tager kortet op på hånden, er turen slut.</strong> Spiller du det direkte, virker det som normalt. Du kan fx starte en kæde med en konge, du lige har trukket.</p>
-<div class="pair"><svg class="card c" viewBox="0 0 100 142" role="img" aria-label="Klør 8"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">8</text><text x="15" y="41" font-size="19">♣</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">8</text><text x="15" y="41" font-size="19">♣</text></g><text x="34" y="33.59" font-size="23">♣</text><text x="34" y="78.59" font-size="23">♣</text><text x="34" y="123.59" font-size="23">♣</text><text x="66" y="33.59" font-size="23">♣</text><text x="66" y="78.59" font-size="23">♣</text><text x="66" y="123.59" font-size="23">♣</text><text x="50" y="55.59" font-size="23">♣</text><text x="50" y="101.59" font-size="23">♣</text></svg><div><h3>8’ere skifter kulør</h3><p>En 8’er passer på alt, medmindre du skal tage en straf. Vælg frit kulør, også den samme som før. Siger du »hjerter«, skal næste spiller lægge en hjerter, spille en ny 8’er eller trække. Din tur er slut.</p></div></div>
-</section>
-<section id="kaeder"><small>03 &nbsp; Konger og esser</small><h2>Spil flere kort på én tur</h2>
-<p>En konge eller et es giver dig lov til at lægge ét ekstra kort efter eget valg. <strong>Skift mellem konge og es</strong> for at få endnu et frit valg. Du må starte med begge dele, så længe det første kort passer. Slutter du kæden med et specialkort, virker det som normalt, medmindre du lukker runden.</p>
-<div class="felt"><small>På bordet ligger hjerter 10</small><p>Du har disse fem kort på hånden.</p>
-<div class="row" style="margin-top:14px"><svg class="card h" viewBox="0 0 100 142" role="img" aria-label="Hjerter es"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">E</text><text x="15" y="41" font-size="19">♥</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">E</text><text x="15" y="41" font-size="19">♥</text></g><text x="50" y="91.13" font-size="61">♥</text></svg><svg class="card c" viewBox="0 0 100 142" role="img" aria-label="Klør es"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">E</text><text x="15" y="41" font-size="19">♣</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">E</text><text x="15" y="41" font-size="19">♣</text></g><text x="50" y="91.13" font-size="61">♣</text></svg><svg class="card s" viewBox="0 0 100 142" role="img" aria-label="Spar konge"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">K</text><text x="15" y="41" font-size="19">♠</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">K</text><text x="15" y="41" font-size="19">♠</text></g><path d="M25 51L39 62L50 42L61 62L75 51L68 78H32Z M32 81H68V86H32Z" fill="#bb8127"/><text x="50" y="110.24" font-size="28">♠</text></svg><svg class="card d" viewBox="0 0 100 142" role="img" aria-label="Ruder 8"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">8</text><text x="15" y="41" font-size="19">♦</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">8</text><text x="15" y="41" font-size="19">♦</text></g><text x="34" y="33.59" font-size="23">♦</text><text x="34" y="78.59" font-size="23">♦</text><text x="34" y="123.59" font-size="23">♦</text><text x="66" y="33.59" font-size="23">♦</text><text x="66" y="78.59" font-size="23">♦</text><text x="66" y="123.59" font-size="23">♦</text><text x="50" y="55.59" font-size="23">♦</text><text x="50" y="101.59" font-size="23">♦</text></svg><svg class="card c" viewBox="0 0 100 142" role="img" aria-label="Klør 9"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">9</text><text x="15" y="41" font-size="19">♣</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">9</text><text x="15" y="41" font-size="19">♣</text></g><text x="34" y="33.59" font-size="23">♣</text><text x="34" y="63.59" font-size="23">♣</text><text x="34" y="93.59" font-size="23">♣</text><text x="34" y="123.59" font-size="23">♣</text><text x="66" y="33.59" font-size="23">♣</text><text x="66" y="63.59" font-size="23">♣</text><text x="66" y="93.59" font-size="23">♣</text><text x="66" y="123.59" font-size="23">♣</text><text x="50" y="78.59" font-size="23">♣</text></svg></div><hr>
-<small>Spil fire kort i denne rækkefølge</small>
-<div class="row"><svg class="card h" viewBox="0 0 100 142" role="img" aria-label="Hjerter es"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">E</text><text x="15" y="41" font-size="19">♥</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">E</text><text x="15" y="41" font-size="19">♥</text></g><text x="50" y="91.13" font-size="61">♥</text></svg><b>→</b><svg class="card s" viewBox="0 0 100 142" role="img" aria-label="Spar konge"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">K</text><text x="15" y="41" font-size="19">♠</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">K</text><text x="15" y="41" font-size="19">♠</text></g><path d="M25 51L39 62L50 42L61 62L75 51L68 78H32Z M32 81H68V86H32Z" fill="#bb8127"/><text x="50" y="110.24" font-size="28">♠</text></svg><b>→</b><svg class="card c" viewBox="0 0 100 142" role="img" aria-label="Klør es"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">E</text><text x="15" y="41" font-size="19">♣</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">E</text><text x="15" y="41" font-size="19">♣</text></g><text x="50" y="91.13" font-size="61">♣</text></svg><b>→</b><svg class="card c" viewBox="0 0 100 142" role="img" aria-label="Klør 9"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">9</text><text x="15" y="41" font-size="19">♣</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">9</text><text x="15" y="41" font-size="19">♣</text></g><text x="34" y="33.59" font-size="23">♣</text><text x="34" y="63.59" font-size="23">♣</text><text x="34" y="93.59" font-size="23">♣</text><text x="34" y="123.59" font-size="23">♣</text><text x="66" y="33.59" font-size="23">♣</text><text x="66" y="63.59" font-size="23">♣</text><text x="66" y="93.59" font-size="23">♣</text><text x="66" y="123.59" font-size="23">♣</text><text x="50" y="78.59" font-size="23">♣</text></svg></div>
-<p>Hjerter es passer på hjerter 10. Esset giver dig frit valg. Du forlænger kæden med spar konge og så klør es. Til sidst vælger du klør 9.</p>
-<div class="pair" style="margin-bottom:0"><svg class="card d" viewBox="0 0 100 142" role="img" aria-label="Ruder 8"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">8</text><text x="15" y="41" font-size="19">♦</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">8</text><text x="15" y="41" font-size="19">♦</text></g><text x="34" y="33.59" font-size="23">♦</text><text x="34" y="78.59" font-size="23">♦</text><text x="34" y="123.59" font-size="23">♦</text><text x="66" y="33.59" font-size="23">♦</text><text x="66" y="78.59" font-size="23">♦</text><text x="66" y="123.59" font-size="23">♦</text><text x="50" y="55.59" font-size="23">♦</text><text x="50" y="101.59" font-size="23">♦</text></svg><div><strong>Tilbage på hånden</strong><br>Ruder 8 passer på alt, men koster 25 point, hvis en anden lukker først.</div></div></div>
-<h3>To ens stopper kæden</h3>
-<div class="pair"><svg class="card h" viewBox="0 0 100 142" role="img" aria-label="Hjerter konge"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">K</text><text x="15" y="41" font-size="19">♥</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">K</text><text x="15" y="41" font-size="19">♥</text></g><path d="M25 51L39 62L50 42L61 62L75 51L68 78H32Z M32 81H68V86H32Z" fill="#bb8127"/><text x="50" y="110.24" font-size="28">♥</text></svg><svg class="card s" viewBox="0 0 100 142" role="img" aria-label="Spar konge"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">K</text><text x="15" y="41" font-size="19">♠</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">K</text><text x="15" y="41" font-size="19">♠</text></g><path d="M25 51L39 62L50 42L61 62L75 51L68 78H32Z M32 81H68V86H32Z" fill="#bb8127"/><text x="50" y="110.24" font-size="28">♠</text></svg><div>Du må gerne lægge to konger i træk, men så slutter din tur. Det samme gælder to esser.</div></div>
-<p>Starter din tur på en konge eller et es, må du lægge hvad som helst. Du kan fx starte en ny kæde med en konge oven på den forrige spillers konge.</p>
-<aside><strong>Husk at sige »Olsen«!</strong> Sig det, inden du lægger dit sidste kort. Du må gerne sige det allerede inden den kæde, du lukker med. Glemmer du det, taber du runden.</aside>
-</section>
-<section id="straf"><small>04 &nbsp; Strafkort</small><h2>Parér eller tag straffen</h2>
-<p>Du må altid vælge at tage straffen. <strong>Træk alle strafkortene og giv turen videre.</strong> Du må hverken spille et af dem, vise spar 3 eller trække ét kort for at lede efter et modsvar. En 8’er kan heller ikke redde dig.</p>
-<h3>2’ere lægges sammen</h3><p>En 2’er giver næste spiller to strafkort. Kun en anden 2’er kan sende straffen videre. Hver 2’er giver to kort mere.</p>
-<div class="felt"><div class="row"><svg class="card h" viewBox="0 0 100 142" role="img" aria-label="Hjerter 2"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">2</text><text x="15" y="41" font-size="19">♥</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">2</text><text x="15" y="41" font-size="19">♥</text></g><text x="50" y="49.57" font-size="29">♥</text><text x="50" y="111.57" font-size="29">♥</text></svg><b>→</b><svg class="card c" viewBox="0 0 100 142" role="img" aria-label="Klør 2"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">2</text><text x="15" y="41" font-size="19">♣</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">2</text><text x="15" y="41" font-size="19">♣</text></g><text x="50" y="49.57" font-size="29">♣</text><text x="50" y="111.57" font-size="29">♣</text></svg><b>→</b><svg class="card d" viewBox="0 0 100 142" role="img" aria-label="Ruder 2"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">2</text><text x="15" y="41" font-size="19">♦</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">2</text><text x="15" y="41" font-size="19">♦</text></g><text x="50" y="49.57" font-size="29">♦</text><text x="50" y="111.57" font-size="29">♦</text></svg></div><p>Tre spillere lægger hver en 2’er i træk. Den fjerde skal nu trække seks kort og miste sin tur eller sende otte kort videre med den sidste 2’er.</p></div>
-<div class="pair"><svg class="card d" viewBox="0 0 100 142" role="img" aria-label="Ruder 5"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">5</text><text x="15" y="41" font-size="19">♦</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">5</text><text x="15" y="41" font-size="19">♦</text></g><text x="34" y="33.59" font-size="23">♦</text><text x="34" y="123.59" font-size="23">♦</text><text x="66" y="33.59" font-size="23">♦</text><text x="66" y="123.59" font-size="23">♦</text><text x="50" y="78.59" font-size="23">♦</text></svg><svg class="card h" viewBox="0 0 100 142" role="img" aria-label="Hjerter 5"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">5</text><text x="15" y="41" font-size="19">♥</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">5</text><text x="15" y="41" font-size="19">♥</text></g><text x="34" y="33.59" font-size="23">♥</text><text x="34" y="123.59" font-size="23">♥</text><text x="66" y="33.59" font-size="23">♥</text><text x="66" y="123.59" font-size="23">♥</text><text x="50" y="78.59" font-size="23">♥</text></svg><div><h3>Ruder 5 og hjerter 5</h3><p>Ruder 5 giver fem strafkort. Kun hjerter 5 kan ophæve straffen. Lægger du den, går turen videre som efter en almindelig hjerter 5.</p></div></div>
-<details><summary>Hvad hvis trækbunken løber tør?</summary><p>Lad øverste kort i spillebunken ligge. Bland resten til en ny trækbunke. Den valgte kulør gælder stadig, og du skal trække resten af en eventuel straf.</p></details>
-</section>
-<section id="spar"><small>05 &nbsp; Spar 3</small><h2>Slip sikkert videre</h2>
-<div class="pair"><svg class="card s" viewBox="0 0 100 142" role="img" aria-label="Spar 3"><rect x="1" y="1" width="98" height="140" rx="8" fill="#fffefa" stroke="#cbc7b9"/><g transform="rotate(0 50 71)"><text x="15" y="23" font-size="21">3</text><text x="15" y="41" font-size="19">♠</text></g><g transform="rotate(180 50 71)"><text x="15" y="23" font-size="21">3</text><text x="15" y="41" font-size="19">♠</text></g><text x="50" y="44.57" font-size="29">♠</text><text x="50" y="80.57" font-size="29">♠</text><text x="50" y="116.57" font-size="29">♠</text></svg><div>Når det er din tur, og du ikke skal trække strafkort, kan du vise spar 3 uanset kulør og værdi. Læg din hånd til side. De andre spiller videre, og du slipper for at betale i denne runde.</div></div>
-<p><strong>Vis kortet ved første mulighed.</strong> Det er hele din tur. Trækker du spar 3, skal du vente til din næste tur.</p>
-<ul><li>Skal du tage en straf, må du ikke vise spar 3. Tager du strafkortene, kan du stadig vise den ved næste mulighed.</li><li>Spiller du et kort, parerer en straf eller trækker frivilligt, mens du har spar 3, mister den sin evne resten af runden.</li></ul>
-<p>Du må også lægge spar 3 som en almindelig 3’er. Det vil resten af bordet sikkert more sig over.</p>
-<p><strong>Hold masken!</strong> Opdager de andre, at du har trukket spar 3, får de pludselig meget lyst til at give dig strafkort.</p>
-<aside><strong>Kun to spillere?</strong> I en runde med to spillere er spar 3 altid en almindelig 3’er.</aside>
-</section>
-<section id="point"><small>06 &nbsp; Rundens afslutning</small><h2>Tæl kortene på hånden</h2>
-<p>Husk at sige <strong>»Olsen«</strong>, inden du lukker. Runden slutter straks, så sidste kort har ingen effekt. Lukker du med en 2’er oven på to andre 2’ere, skal ingen trække de seks kort.</p>
-<table><thead><tr><th>Kort</th><th>Point pr. kort</th></tr></thead><tbody>
-<tr><td>Es</td><td>1</td></tr><tr><td>2–7, 9 og 10</td><td>Tallet på kortet</td></tr><tr class="d"><td>8</td><td><strong>25</strong></td></tr><tr><td>Knægt</td><td>11</td></tr><tr><td>Dame</td><td>12</td></tr><tr><td>Konge</td><td>13</td></tr></tbody></table>
-<h3>Hvem taber?</h3>
-<p>Anders lukker. Birgit har en konge og en 7’er (20 point). Christian har kun én 8’er (25 point). Christian taber og betaler en mønt.</p>
-<p>Alle med det højeste pointtal taber. Har du ingen mønter at betale med, er du ude af spillet.</p></section>
-<footer><a href="../">← Jesper Bergendorff</a><a href="#top">↑ Til toppen</a></footer></main><script>
+<script>
+const menu = document.getElementById('menu');
 const sheet = document.getElementById('opslag');
-function showSheet() {
-  if (location.hash === '#opslag') sheet.open = true;
+const narrow = matchMedia('(max-width:800px)');
+function resizeMenu(){menu.open = !narrow.matches}
+resizeMenu();
+narrow.addListener(resizeMenu);
+menu.addEventListener('keydown', e => {
+  if(e.key==='Escape' && narrow.matches){
+    menu.open=false;
+    menu.querySelector('summary').focus();
+  }
+});
+function selectLink(id){
+  document.querySelectorAll('nav a').forEach(link=>{
+    if(link.hash==='#'+id)link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  });
 }
-document.querySelector('a[href="#opslag"]').addEventListener('click', () => { sheet.open = true; });
-window.addEventListener('hashchange', showSheet);
+document.querySelectorAll('a[href^="#"]').forEach(link=>{
+  link.addEventListener('click',()=>{
+    if(narrow.matches)menu.open=false;
+    if(link.hash==='#opslag')sheet.open=true;
+  });
+});
+function showSheet(){if(location.hash==='#opslag')sheet.open=true}
 showSheet();
+window.addEventListener('hashchange',showSheet);
+const chapters = Array.from(document.querySelectorAll('section,#opslag'));
+function highlight(){
+  const current = chapters.filter(item=>item.getBoundingClientRect().top<=130).pop();
+  selectLink(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4?'opslag':(current||chapters[0]).id);
+}
+window.addEventListener('scroll',highlight,{passive:true});
+highlight();
+const cards = document.querySelectorAll('.options button');
+cards.forEach(card=>card.addEventListener('click',()=>{
+  cards.forEach(other=>other.setAttribute('aria-pressed',String(card===other)));
+  document.querySelector('.feedback').textContent=card.dataset.answer;
+}));
+let closed=[];
+window.addEventListener('beforeprint',()=>{
+  closed=Array.from(document.querySelectorAll('main details:not([open])'));
+  closed.forEach(item=>item.open=true);
+});
+window.addEventListener('afterprint',()=>closed.forEach(item=>item.open=false));
 </script>
-</body></html>
+</body>
+</html>
