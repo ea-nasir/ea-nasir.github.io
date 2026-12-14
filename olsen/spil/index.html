@@ -8,7 +8,7 @@
 :root{--ink:#12392f;--gold:#ffdf9a;--felt:#0c493e;--paper:#fbf8ef;--muted:#526660}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Arial,sans-serif}
 main,header{width:93%;max-width:740px;margin:auto}
-header,.flex,.players,.row,.stacks,.controls,.hand,.stages{display:flex;align-items:center}
+header,.flex,.row,.stacks,.controls,.hand,.stages{display:flex;align-items:center}
 header,.flex,.row{justify-content:space-between}
 header{height:60px;font-size:14px}
 header a{color:inherit;text-decoration:none}
@@ -54,10 +54,34 @@ input:focus{border-color:#41846b}
 .row{padding:12px 0;border-bottom:1px solid #d5d9d2;gap:12px}
 .row>div:first-child{overflow-wrap:anywhere;flex:1}
 .row>div:last-child{text-align:right}
-.players{flex-wrap:wrap;margin:8px -3px 15px}
-.player{border:1px solid #cbd6cc;font-size:13px;border-radius:9px;margin:3px;padding:5px 9px;overflow-wrap:anywhere}
-.player.on{border-color:var(--ink);background:#e2eee5}
-.player.out{opacity:.68}
+.seats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px;padding:0 0 14px;margin:0 7px 17px;border-bottom:1px solid #ffffff36}
+.seats-1{grid-template-columns:1fr}
+.seats-2,.seats-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seat{padding:0 4px;min-width:0}
+.seat strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.stats,.coins,.quantity,.myseat{display:flex;align-items:center;justify-content:center}
+.quantity{margin-right:10px}.stats{font-size:14px;min-height:22px;margin-top:3px}
+.quantity svg{margin-right:4px}.quantity{font-weight:650;font-variant-numeric:tabular-nums}
+.coins i+i{margin-left:3px}
+.coins i{width:12px;height:12px;display:block;border-radius:50%;border:1px solid #ffffff66;background:#032e2955}
+.coins .paid{background:linear-gradient(145deg,#fff1ad,#e7a537);border-color:#ffe197;box-shadow:inset 0 0 0 1.5px #bf812e,0 1px 2px #082a23}
+.free{color:var(--gold);font-size:12px}
+.myseat{justify-content:space-between;text-align:left;border-top:1px solid #ffffff36;margin:0 9px;padding:10px 4px 2px;gap:12px}
+.myseat h2{font-size:26px}
+.myseat .quantity{margin-right:14px}.myseat .stats{font-size:17px}
+.myseat .coins i{width:16px;height:16px}
+.inspect{background:none;border:none;padding:0;line-height:inherit;font-weight:inherit}
+.inspect span{text-decoration:underline;text-underline-offset:4px}
+.inspect:hover svg{transform:rotate(0deg)}
+dialog{background:var(--paper);color:var(--ink);border:0;border-radius:20px;max-height:80vh;width:min(92vw,575px);max-width:95vw;padding:0 18px 22px;overscroll-behavior:contain}
+dialog::backdrop{background:#031d19bc}
+dialog .flex{position:sticky;top:0;background:var(--paper);padding:10px 0 3px;z-index:1}
+dialog p{margin:0 0 16px}
+.spread{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:10px}
+.spread svg:first-child{outline:3px solid #c68d34;border-radius:8%}
+@media(min-width:570px){.seats-4{grid-template-columns:repeat(4,minmax(0,1fr))}.seats-5{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:569px){.seats-5{grid-template-columns:repeat(6,minmax(0,1fr))}.seats-5 .seat{grid-column:span 2}.seats-5 .seat:nth-child(4){grid-column:2/span 2}}
+@media(max-width:365px){.seat .quantity{margin-right:5px}.seat .stats{font-size:13px}.seat .coins i+i{margin-left:2px}.seat .coins i{width:10px;height:10px}.seat strong{font-size:13px}}
 .controls,.hand,.stacks{justify-content:center;flex-wrap:wrap}
 .controls{margin:11px -4px 0}
 .controls button{margin:4px;flex:auto}
@@ -65,9 +89,9 @@ input:focus{border-color:#41846b}
 .red{color:#af2530;fill:#af2530}
 .card{display:block;width:100%;overflow:visible;filter:drop-shadow(0 3px 2px #031d2140)}
 .table{padding:17px 7px 12px}
-.stacks>div{margin:0 4%;min-width:84px;font-size:13px;color:#fbe2aa}
+.stacks>*{margin:0 4%;min-width:84px;font-size:13px;color:#fbe2aa}
 .stacks svg{width:min(18vw,82px);margin:7px auto 9px}
-.stacks>div:first-child svg{transform:rotate(-4deg)}
+.stacks .inspect:not(:hover) svg{transform:rotate(-4deg)}
 .stacks .deck{box-shadow:0 2px #ddd6c9,0 4px #fff,0 6px #b1aa9b;border-radius:8%}
 .stacks .pulled svg{outline:3px solid var(--gold);border-radius:7px}
 .status{color:#fff8db;margin:7px auto 16px;font-size:15px;line-height:1.35}
@@ -87,7 +111,7 @@ ol{margin:0;padding-left:22px}
 .alert{color:#a72929;min-height:0}
 .alert:empty{display:none}
 #screen{outline:none}
-@media(max-width:410px){h1{font-size:38px}.stacks>div{min-width:66px;margin:0 3%}.cover{padding:29px 12px}.table{padding-inline:5px}.controls button{padding-inline:10px}header{height:50px}.hand button,.hand .still{margin:5px .95%}}
+@media(max-width:410px){h1{font-size:38px}.stacks>*{min-width:66px;margin:0 3%}.cover{padding:29px 12px}.table{padding-inline:5px}.controls button{padding-inline:10px}header{height:50px}.hand button,.hand .still{margin:5px .95%}}
 </style></head>
 <body><header><a href="../index.html" id="rules">← Spilleregler</a><strong>OLSEN</strong><button class="link" id="menu">Hjælp</button></header>
 <main><div id="screen" tabindex="-1"></div><p id="message" role="alert" class="alert"></p></main>
@@ -248,7 +272,7 @@ function play(g      ,c     ){
 }
 const symbols={H:'♥',D:'♦',S:'♠',C:'♣'}
 const suitNames={H:'hjerter',D:'ruder',S:'spar',C:'klør'}
-const shortRank=(c     )=>({A:'E',J:'Kn',Q:'D'}                                )[rank(c)]||rank(c)
+const shortRank=(c     )=>({A:'E',Q:'D'}                                )[rank(c)]||rank(c)
 const label=(c     )=>symbols[suit(c)]+shortRank(c)
 function allowed(g      ,a       ){
  return legal(g).some(b=>b.type===a.type&&(!('card' in b)||('card' in a&&b.card===a.card))&&(!('suit' in b)||('suit' in a&&b.suit===a.suit)))
@@ -316,7 +340,23 @@ function card(c){
  let middle=''
  if(r==='A')middle=pip(50,71,65)
  else if('KQJ'.includes(r)){
-  middle='<path d="M25 51L39 61L50 40L61 61L75 51L68 78H32Z M32 82H68V87H32Z" fill="#be882d"/>'+pip(50,103,30)
+  const gold='#be882d'
+  if(r==='K')middle='<path d="M25 51L39 61L50 40L61 61L75 51L68 78H32Z M32 82H68V87H32Z" fill="'+gold+'"/>'
+  if(r==='Q'){
+   // An eight-petal rosette with a gold centre.
+   middle='<g transform="translate(50 63)">'+Array.from({length:8},(_,i)=>
+    '<ellipse cy="-15" rx="8" ry="13" stroke="#fffefa" stroke-width="1.8" transform="rotate('+i*45+')"/>'
+   ).join('')+'<circle r="10" fill="'+gold+'" stroke="#fffefa" stroke-width="3"/></g>'
+  }
+  if(r==='J'){
+   // A plumed cap with a turned-up brim.
+   middle='<path d="M23 70Q17 52 43 50Q64 48 73 70L32 80Z"/>'+
+    '<path fill="'+gold+'" d="M53 68Q57 33 82 30L80 43L72 48L78 47Q73 60 59 63L56 70Z"/>'+
+    '<path d="M55 68Q62 52 73 41" fill="none" stroke="#fffefa" stroke-width="2"/>'+
+    '<path d="M26 73Q47 64 74 64L77 78Q53 78 30 88Z" fill="'+gold+'" stroke="#fffefa" stroke-width="3"/>'+
+    '<circle cx="55" cy="73" r="5"/>'
+  }
+  middle+=pip(50,105,30)
  }else{
   const n=Number(r)
   if(n<=3)for(const y of n===2?[41,101]:[34,71,108])middle+=pip(50,y,29)
@@ -349,11 +389,28 @@ function button(type,text,cls='primary'){
  const i=actions.findIndex(a=>a.type===type)
  return i<0?'':'<button class="'+cls+'" data-index="'+i+'">'+text+'</button>'
 }
-function publicSeats(){
- return '<div class="players">'+game.players.map((p,i)=>'<div class="player '+(p.escaped||p.lives<0?'out':i===game.turn?'on':'')+'">'+esc(p.name)+' · '+(p.escaped?'Videre':p.lives<0?'Ude':p.hand.length+' kort · '+lives(p))+'</div>').join('')+'</div>'
+function coins(p){
+ if(!p.lives)return '<span class="free">Gratist</span>'
+ return '<span class="coins" role="img" aria-label="'+lives(p)+'" title="'+lives(p)+'">'+
+  [1,2,3].map(n=>'<i class="'+(n<=p.lives?'paid':'')+'"></i>').join('')+'</span>'
 }
-function history(){
- return '<details><summary>Seneste træk</summary><ol>'+game.log.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol></details>'
+function countIcon(p){
+ return '<span class="quantity" aria-label="'+p.hand.length+' kort"><svg aria-hidden="true" width="18" height="19" viewBox="0 0 18 19"><rect x="2" y="3" width="10" height="14" rx="1.8" fill="currentColor" transform="rotate(-16 7 10)"/><rect x="5.5" y="2" width="11" height="15" rx="2" fill="#204b65" stroke="currentColor" stroke-width="1.5" transform="rotate(7 11 10)"/><path d="M11 6l2.5 3.5L11 13 8.5 9.5Z" fill="currentColor"/></svg>'+p.hand.length+'</span>'
+}
+function opponents(){
+ const g=game
+ const others=g.players.slice(g.turn+1).concat(g.players.slice(0,g.turn)).filter(p=>p.lives>=0)
+ return '<div class="seats seats-'+others.length+'">'+others.map(p=>
+  '<div class="seat"><strong title="'+esc(p.name)+'">'+esc(p.name)+'</strong><div class="stats">'+
+  (p.escaped?'<span>Videre ♠3</span>':countIcon(p)+coins(p))+'</div></div>').join('')+'</div>'
+}
+function inspectPile(){
+ const dialog=$('#pile')
+ const cards=game.discards.slice().reverse()
+ dialog.innerHTML='<div class="flex"><h2>Spillebunke</h2><button class="link" data-close>Luk ✕</button></div>'+
+  '<p class="muted">'+cards.length+' kort · Øverste kort først</p><div class="spread">'+cards.map(card).join('')+'</div>'
+ dialog.showModal()
+ dialog.scrollTop=0
 }
 function results(){
  const g=game,done=g.phase.kind==='finished',winner=alive(g)[0]
@@ -363,9 +420,12 @@ function results(){
    const p=g.players[r.player]
    return '<div class="row"><div><strong>'+esc(p.name)+'</strong><br>'+ (r.points===null?'Videre med ♠3':g.closer===r.player?'Lukket':r.points+' point')+'</div><div>'+(r.lost?(p.lives<0?'Slået ud':'−1 mønt'):'Ingen betaling')+'<br>'+lives(p)+'</div></div>'
  }).join('')}
- ${done?'<button class="primary wide" data-end>Nyt spil</button>':button('deal','Giv kort til næste runde','primary wide')}${history()}</div>`
+ ${done?'<button class="primary wide" data-end>Nyt spil</button>':button('deal','Giv kort til næste runde','primary wide')}</div>`
 }
 function render(){
+ const pile=$('#pile')
+ if(pile&&pile.open)pile.close()
+ $('header strong').textContent=game?'Runde '+game.round:'OLSEN'
  $('#message').textContent=storageOK?'':'Automatisk lagring er ikke tilgængelig. Hold siden åben.'
  if(!game){setup();return}
  const g=game,p=current(g),ph=g.phase,k=ph.kind
@@ -376,7 +436,7 @@ function render(){
  if(result)root.innerHTML=results()
  else if(cover){
   root.innerHTML=`<div class="panel"><div class="felt cover"><small>Runde ${g.round} · Giv enheden til</small><h1>${esc(p.name)}</h1><div class="fan">${back}</div><p>Kun du må se din hånd.</p>${k==='handoff'?button('show','Vis min hånd'): '<button class="primary" data-resume>Fortsæt min tur</button>'}</div>
-  <div class="row"><div>Kortgiver</div><strong>${esc(g.players[g.dealer].name)}</strong></div>${publicSeats()}${history()}${help}</div>`
+  <div class="row"><div>Kortgiver</div><strong>${esc(g.players[g.dealer].name)}</strong></div></div>`
  }else{
   const canPlay=actions.filter(a=>a.type==='play').length
   const hints={
@@ -396,11 +456,14 @@ function render(){
     return '<div class="still '+(k==='received'&&ph.cards.includes(c)?'fresh':canPlay&&k!=='drawn'?'dim':'')+'">'+card(c)+'</div>'
   }).join('')
   const controls=button('escape','Vis ♠3 og gå videre')+button('draw','Træk ét kort',canPlay?'':'primary')+button('pass','Pas')+button('accept','Tag '+g.penalty+' strafkort','')+button('play',k==='drawn'?'Spil '+label(ph.card):'').repeat(k==='drawn'?1:0)+button('keep','Behold kortet','')+button('ack','Fortsæt')+button('announce','Jeg har sagt »Olsen«')+actions.map((a,i)=>a.type==='suit'?'<button class="suit '+('HD'.includes(a.suit)?'red':'')+'" data-index="'+i+'">'+symbols[a.suit]+' '+suitNames[a.suit]+'</button>':'').join('')
-  root.innerHTML=`<div class="flex"><h2>${esc(p.name)}</h2><small>Runde ${g.round}</small></div>${publicSeats()}
-  <div class="felt table"><div class="stacks"><div>Spillebunke${card(top(g))}</div><div>Trækbunke${back}</div>${k==='drawn'?'<div class="pulled">Trukket kort'+card(ph.card)+'</div>':''}</div>
-  <div class="status">${status}</div><small>Din hånd</small><div class="hand ${p.hand.length>18?'huge':p.hand.length>10?'big':''}">${hand}</div></div>
+  root.innerHTML=`<div class="felt table">${opponents()}
+  <div class="stacks"><button class="inspect" data-pile aria-haspopup="dialog" aria-label="Se spillebunken, ${g.discards.length} kort"><span>Spillebunke</span>${card(top(g))}</button><div>Trækbunke${back}</div>${k==='drawn'?'<div class="pulled">Trukket kort'+card(ph.card)+'</div>':''}</div>
+  <div class="status">${status}</div>
+  <div class="myseat"><div><small>Din hånd</small><h2>${esc(p.name)}</h2></div><div class="stats">${countIcon(p)}${coins(p)}</div></div>
+  <div class="hand ${p.hand.length>18?'huge':p.hand.length>10?'big':''}">${hand}</div></div>
+  <dialog id="pile" aria-label="Spillebunke"></dialog>
   <p class="hint" role="status">${hints[k]}${actions.some(a=>a.type==='escape')?' Vis ♠3 nu, hvis du vil bruge dens evne.':''}</p>
-  <div class="controls">${controls}</div>${history()}${help}`
+  <div class="controls">${controls}</div>`
  }
  root.focus({preventScroll:true});window.scrollTo(0,0)
 }
@@ -415,6 +478,8 @@ menu.onclick=()=>{
 }
 root.addEventListener('click',e=>{
  const btn=e.target.closest('button');if(!btn)return
+ if(btn.hasAttribute('data-pile')){inspectPile();return}
+ if(btn.hasAttribute('data-close')){$('#pile').close();return}
  if(btn.hasAttribute('data-count')){playerCount=Number(btn.dataset.count);setup();return}
  if(btn.hasAttribute('data-end')){endGame();return}
  if(btn.hasAttribute('data-resume')){hidden=false;render();return}
