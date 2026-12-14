@@ -113,6 +113,10 @@ ol{margin:0;padding-left:22px}
 #screen{outline:none}
 @media(max-width:410px){h1{font-size:38px}.stacks>*{min-width:66px;margin:0 3%}.cover{padding:29px 12px}.table{padding-inline:5px}.controls button{padding-inline:10px}header{height:50px}.hand button,.hand .still{margin:5px .95%}}
 .online-link{display:flex;justify-content:space-between;align-items:center;margin:15px 0 0;padding:14px 16px;border:1px solid #aec5b9;border-radius:12px;color:var(--ink);font-weight:bold;text-decoration:none;background:#edf3e9}.online-link span{font-size:13px;font-weight:500}.online-link:hover{border-color:var(--felt)}.code{font:600 clamp(26px,8vw,40px) monospace;letter-spacing:.07em;margin:8px 0}.qr svg{display:block;width:min(180px,64vw);height:auto;margin:15px auto;border-radius:10px}.active-seat strong{color:var(--gold)}.active-seat strong:before{content:"▸ "}.call{text-align:center;background:var(--gold);padding:8px;border-radius:12px;margin-bottom:8px}#codebox{margin-top:14px}#code{text-transform:uppercase}.wide:disabled{opacity:.55}.alert{margin:8px auto;max-width:530px}
+.mode{display:flex;padding:4px;background:#e8ede6;border-radius:14px;margin-bottom:16px}
+.mode button{flex:1;background:transparent;border:0;padding:10px 4px}
+.mode button[aria-pressed=true]{background:var(--felt);color:white}
+#form-error:not(:empty){margin-top:10px;font-size:14px}
 </style></head>
 <body><header><a href="../index.html" id="rules">← Spilleregler</a><strong>OLSEN</strong><button class="link" id="menu">Hjælp</button></header>
 <main><div id="screen" tabindex="-1"></div><p id="message" role="alert" class="alert"></p></main>

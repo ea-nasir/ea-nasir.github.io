@@ -113,6 +113,10 @@ ol{margin:0;padding-left:22px}
 #screen{outline:none}
 @media(max-width:410px){h1{font-size:38px}.stacks>*{min-width:66px;margin:0 3%}.cover{padding:29px 12px}.table{padding-inline:5px}.controls button{padding-inline:10px}header{height:50px}.hand button,.hand .still{margin:5px .95%}}
 .online-link{display:flex;justify-content:space-between;align-items:center;margin:15px 0 0;padding:14px 16px;border:1px solid #aec5b9;border-radius:12px;color:var(--ink);font-weight:bold;text-decoration:none;background:#edf3e9}.online-link span{font-size:13px;font-weight:500}.online-link:hover{border-color:var(--felt)}.code{font:600 clamp(26px,8vw,40px) monospace;letter-spacing:.07em;margin:8px 0}.qr svg{display:block;width:min(180px,64vw);height:auto;margin:15px auto;border-radius:10px}.active-seat strong{color:var(--gold)}.active-seat strong:before{content:"▸ "}.call{text-align:center;background:var(--gold);padding:8px;border-radius:12px;margin-bottom:8px}#codebox{margin-top:14px}#code{text-transform:uppercase}.wide:disabled{opacity:.55}.alert{margin:8px auto;max-width:530px}
+.mode{display:flex;padding:4px;background:#e8ede6;border-radius:14px;margin-bottom:16px}
+.mode button{flex:1;background:transparent;border:0;padding:10px 4px}
+.mode button[aria-pressed=true]{background:var(--felt);color:white}
+#form-error:not(:empty){margin-top:10px;font-size:14px}
 </style></head>
 <body><header><a href="../../" id="rules">← Spilleregler</a><strong>OLSEN</strong><button class="link" id="menu">Tilbage</button></header>
 <main><div id="screen" tabindex="-1"></div><p id="message" role="alert" class="alert"></p></main>
@@ -2740,7 +2744,7 @@ function stop(){
  const old=ws;ws=null;if(old)old.close()
  state=null;game=null;actions=[];retries=0;pending=false
 }
-function home(c='',msg=''){
+function home(c='',msg='',mode=c?'join':'create',previous=''){
  stop();code=c;notice(msg);menu.textContent='Tilbage'
  $('header strong').textContent='OLSEN'
  history.replaceState(null,'',location.pathname+(c?'#'+c:''))
@@ -2750,27 +2754,40 @@ function home(c='',msg=''){
  <div class="fan">${card('3S')+card('QH')+card('JD')}</div><p>Spil sammen på hver jeres enhed.</p></div>
  ${!api?'<p>Onlinespil er ikke sat op endnu. <a href="../">Spil på én enhed</a></p>':`
  ${last&&!c&&read(last)?'<button class="wide" data-back>Fortsæt ved bord '+esc(last)+'</button>':''}
- <form class="setup"><label>Dit navn<input id="name" autocomplete="nickname" required maxlength="20" placeholder="Navn"></label>
- <div id="codebox"><label>Bordkode<input id="code" maxlength="10" value="${esc(c)}" placeholder="8 tegn" autocapitalize="characters" spellcheck="false"></label></div>
- <button class="primary wide" type="submit">${c?'Deltag':'Opret bord'}</button>
- <p class="muted">Har du fået en kode? Skriv den ovenfor for at deltage.</p></form>`}
+ <form class="setup">
+ <div role="group" aria-label="Vælg spil" class="mode">
+ <button type="button" data-mode="create" aria-pressed="${mode==='create'}">Opret bord</button>
+ <button type="button" data-mode="join" aria-pressed="${mode==='join'}">Deltag</button></div>
+ <label>Dit navn<input id="name" autocomplete="nickname" value="${esc(previous)}" required maxlength="20" placeholder="Navn"></label>
+ ${mode==='join'?`<div id="codebox"><label>Bordkode<input id="code" required autocomplete="off" maxlength="10" value="${esc(c)}" placeholder="Fx ABCD 2345" autocapitalize="characters" spellcheck="false"></label></div>`:''}
+ <p class="muted">${mode==='join'?'Brug koden fra den, der har oprettet bordet.':'Du får en bordkode og en QR-kode, som du kan dele med de andre.'}</p>
+ <p class="alert" id="form-error" role="alert"></p>
+ <button class="primary wide" type="submit">${mode==='join'?'Deltag ved bordet':'Opret bord'}</button>
+ </form>`}
  <a class="online-link" href="../">Spil på én enhed <span>Lokalt →</span></a></div>`
  if(!api)return
- $('#code').oninput=()=>{$('button[type=submit]').textContent=norm($('#code').value)?'Deltag':'Opret bord'}
+ $('#form-error').textContent=msg;notice('')
+ for(const btn of root.querySelectorAll('[data-mode]'))btn.onclick=()=>{
+  if(btn.dataset.mode!==mode)home('','',btn.dataset.mode,$('#name').value)
+ }
  $('form').onsubmit=async e=>{
   e.preventDefault()
-  const name=$('#name').value.trim(),input=norm($('#code').value)
-  if(!name)return notice('Skriv dit navn.')
-  if(input&&!valid(input))return notice('Koden skal være på otte tegn.')
+  const name=$('#name').value.trim(),input=mode==='join'?norm($('#code').value):''
+  if(!name)return $('#form-error').textContent='Skriv dit navn.'
+  if(mode==='join'&&!valid(input)){
+   $('#form-error').textContent='Bordkoden skal have 8 tegn. Brug A–Z og 2–9, undtagen I og O.'
+   $('#code').focus()
+   return
+  }
   const secret=Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>v.toString(16).padStart(2,'0')).join('')
   const auth={name,secret}
-  $('button[type=submit]').disabled=true
+  for(const btn of root.querySelectorAll('form button'))btn.disabled=true
   try{
-   if(input)return openRoom(input,read(input)||auth)
+   if(mode==='join')return openRoom(input,read(input)||auth)
    const result=await fetch(api+'/rooms',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(auth),signal:AbortSignal.timeout(12000)})
    if(!result.ok)throw Error()
    openRoom((await result.json()).code,auth)
-  }catch{home(input,'Kunne ikke oprette bordet. Prøv igen om lidt.')}
+  }catch{home('','Kunne ikke oprette bordet. Prøv igen om lidt.','create',name)}
  }
 }
 function openRoom(c,auth){
@@ -2808,7 +2825,7 @@ function connect(){
 }
 function rejected(msg){
  try{localStorage.removeItem(key(code))}catch{}
- home(code,msg)
+ home(code,msg,'join',seat?.name||'')
 }
 function command(type,n){
  if(!ws||!state||pending)return
