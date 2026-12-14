@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="da"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spil Olsen · Lokal multiplayer</title>
+<meta name="theme-color" content="#093e34">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#12392f;--gold:#ffdf9a;--felt:#0c493e;--paper:#fbf8ef;--muted:#526660}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Arial,sans-serif}
+main,header{width:93%;max-width:740px;margin:auto}
+header,.flex,.players,.row,.stacks,.controls,.hand,.stages{display:flex;align-items:center}
+header,.flex,.row{justify-content:space-between}
+header{height:60px;font-size:14px}
+header a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button{border:1px solid #b4c6bc;border-radius:12px;background:#fffdf8;padding:11px 16px;min-height:44px;font-weight:650;cursor:pointer;line-height:1.25}
+button:hover:enabled{border-color:#115243}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #d99025;outline-offset:3px}
+button:disabled{cursor:default}
+.primary{background:var(--felt);color:white;border-color:transparent}
+.primary:hover:enabled{background:#166250}
+.wide{width:100%;margin-top:16px}
+.link{border:0;background:none;text-decoration:underline;text-underline-offset:4px;padding:8px;font-size:14px}
+small,.tag{font:bold 11px/1.5 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+h1,h2,p{margin:0}
+h1,h2{font:normal 45px/1.08 Georgia,serif;letter-spacing:-.04em;overflow-wrap:anywhere}
+h2{font-size:30px}
+p{margin-top:10px}
+main{padding-bottom:32px}
+.panel{max-width:530px;margin:auto}
+.felt{background:radial-gradient(ellipse at 60% 0%,#246958,#0a4237 86%);border-radius:20px;text-align:center;padding:22px;color:#fffbef}
+.felt small{color:var(--gold)}
+.felt .primary{color:var(--ink);background:var(--gold)}
+.felt .primary:hover{background:#ffedc5}
+.cover{padding:42px 18px}
+.cover h1{margin-top:10px}
+.cover p{color:#e0ede5}
+.cover button{margin-top:26px}
+.hero h1{font-size:66px}
+.hero p{font-size:15px}
+.fan{display:flex;justify-content:center;margin:15px 0 21px;transform:rotate(5deg)}
+.fan svg{width:68px;transform-origin:center bottom}
+.fan svg:first-child{transform:translateX(21px) rotate(-17deg)}
+.fan svg:last-child{transform:translateX(-21px) rotate(17deg)}
+.setup{padding:20px 4px}
+.setup label,.setup legend{display:block;font-weight:650;font-size:14px}
+#count{justify-content:space-between;margin:9px 0 16px}
+#count button{flex:1;margin:0 3px}
+#count button[aria-pressed=true]{color:white;background:var(--felt)}
+#names{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input,select{width:100%;margin-top:5px;border:1px solid #c7d2c8;border-radius:10px;padding:11px 9px;background:#fff;font-size:16px;font-weight:400}
+input:focus{border-color:#41846b}
+.muted{color:var(--muted);font-size:14px}
+.row{padding:12px 0;border-bottom:1px solid #d5d9d2;gap:12px}
+.row>div:first-child{overflow-wrap:anywhere;flex:1}
+.row>div:last-child{text-align:right}
+.players{flex-wrap:wrap;margin:8px -3px 15px}
+.player{border:1px solid #cbd6cc;font-size:13px;border-radius:9px;margin:3px;padding:5px 9px;overflow-wrap:anywhere}
+.player.on{border-color:var(--ink);background:#e2eee5}
+.player.out{opacity:.68}
+.controls,.hand,.stacks{justify-content:center;flex-wrap:wrap}
+.controls{margin:11px -4px 0}
+.controls button{margin:4px;flex:auto}
+.controls .suit{flex:1 0 40%}
+.red{color:#af2530;fill:#af2530}
+.card{display:block;width:100%;overflow:visible;filter:drop-shadow(0 3px 2px #031d2140)}
+.table{padding:17px 7px 12px}
+.stacks>div{margin:0 4%;min-width:84px;font-size:13px;color:#fbe2aa}
+.stacks svg{width:min(18vw,82px);margin:7px auto 9px}
+.stacks>div:first-child svg{transform:rotate(-4deg)}
+.stacks .deck{box-shadow:0 2px #ddd6c9,0 4px #fff,0 6px #b1aa9b;border-radius:8%}
+.stacks .pulled svg{outline:3px solid var(--gold);border-radius:7px}
+.status{color:#fff8db;margin:7px auto 16px;font-size:15px;line-height:1.35}
+.hand{margin:6px auto 0}
+.hand button,.hand .still{position:relative;padding:0;width:min(16vw,80px);margin:5px 1%;border:0;background:transparent;min-height:0;border-radius:8%}
+.hand button{box-shadow:0 0 0 2px #ffdc8a}
+.hand button:hover{transform:translateY(-4px)}
+.hand .dim{opacity:.66}
+.hand .fresh{box-shadow:0 0 0 3px #8df1c8}
+.hand.big button,.hand.big .still{width:min(12vw,60px)}
+.hand.huge button,.hand.huge .still{width:min(10vw,50px)}
+.hint{margin:12px 0 0;text-align:center;font-size:15px}
+details{margin-top:12px;border-top:1px solid #d0dad1;line-height:1.5}
+summary{cursor:pointer;padding:12px 0;font-weight:650}
+details p,details li{font-size:15px}
+ol{margin:0;padding-left:22px}
+.alert{color:#a72929;min-height:0}
+.alert:empty{display:none}
+#screen{outline:none}
+@media(max-width:410px){h1{font-size:38px}.stacks>div{min-width:66px;margin:0 3%}.cover{padding:29px 12px}.table{padding-inline:5px}.controls button{padding-inline:10px}header{height:50px}.hand button,.hand .still{margin:5px .95%}}
+</style></head>
+<body><header><a href="../index.html" id="rules">← Spilleregler</a><strong>OLSEN</strong><button class="link" id="menu">Hjælp</button></header>
+<main><div id="screen" tabindex="-1"></div><p id="message" role="alert" class="alert"></p></main>
+<script>
+/*BUNDLE*/
+</script>
+</body></html>

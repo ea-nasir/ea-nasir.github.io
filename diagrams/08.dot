@@ -1,0 +1,18 @@
+digraph G {
+ graph [bgcolor="transparent",pad=.15,ranksep=.42,nodesep=.28]
+ node [shape=box,style="filled,rounded",fontname="DejaVu Sans",fontsize=13,color="#b6cec4",fillcolor="#edf5ef",fontcolor="#104837",margin=".15,.09"]
+ edge [fontname="DejaVu Sans",fontsize=11,color="#598578",fontcolor="#355951",arrowsize=.65]
+ n0 [label="penalty" fillcolor="#104837" fontcolor="white"]
+n1 [label="received"]
+n0 -> n1 [label="take cards"]
+n2 [label="End check"]
+n1 -> n2 [label="acknowledge"]
+n3 [label="Add two"]
+n0 -> n3 [label="2 against 2, 4 or 6"]
+n3 -> n2 [label="hand remains"]
+n4 [label="Clear five"]
+n0 -> n4 [label="♥5 against ♦5"]
+n4 -> n2 [label="hand remains"]
+n5 [label="Cancel and escape"]
+n0 -> n5 [label="eligible ♠3"]
+}

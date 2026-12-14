@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="da"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spil Olsen · Lokal multiplayer</title>
+<meta name="theme-color" content="#093e34">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#12392f;--gold:#ffdf9a;--felt:#0c493e;--paper:#fbf8ef;--muted:#526660}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Arial,sans-serif}
+main,header{width:93%;max-width:740px;margin:auto}
+header,.flex,.players,.row,.stacks,.controls,.hand,.stages{display:flex;align-items:center}
+header,.flex,.row{justify-content:space-between}
+header{height:60px;font-size:14px}
+header a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button{border:1px solid #b4c6bc;border-radius:12px;background:#fffdf8;padding:11px 16px;min-height:44px;font-weight:650;cursor:pointer;line-height:1.25}
+button:hover:enabled{border-color:#115243}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #d99025;outline-offset:3px}
+button:disabled{cursor:default}
+.primary{background:var(--felt);color:white;border-color:transparent}
+.primary:hover:enabled{background:#166250}
+.wide{width:100%;margin-top:16px}
+.link{border:0;background:none;text-decoration:underline;text-underline-offset:4px;padding:8px;font-size:14px}
+small,.tag{font:bold 11px/1.5 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+h1,h2,p{margin:0}
+h1,h2{font:normal 45px/1.08 Georgia,serif;letter-spacing:-.04em;overflow-wrap:anywhere}
+h2{font-size:30px}
+p{margin-top:10px}
+main{padding-bottom:32px}
+.panel{max-width:530px;margin:auto}
+.felt{background:radial-gradient(ellipse at 60% 0%,#246958,#0a4237 86%);border-radius:20px;text-align:center;padding:22px;color:#fffbef}
+.felt small{color:var(--gold)}
+.felt .primary{color:var(--ink);background:var(--gold)}
+.felt .primary:hover{background:#ffedc5}
+.cover{padding:42px 18px}
+.cover h1{margin-top:10px}
+.cover p{color:#e0ede5}
+.cover button{margin-top:26px}
+.hero h1{font-size:66px}
+.hero p{font-size:15px}
+.fan{display:flex;justify-content:center;margin:15px 0 21px;transform:rotate(5deg)}
+.fan svg{width:68px;transform-origin:center bottom}
+.fan svg:first-child{transform:translateX(21px) rotate(-17deg)}
+.fan svg:last-child{transform:translateX(-21px) rotate(17deg)}
+.setup{padding:20px 4px}
+.setup label,.setup legend{display:block;font-weight:650;font-size:14px}
+#count{justify-content:space-between;margin:9px 0 16px}
+#count button{flex:1;margin:0 3px}
+#count button[aria-pressed=true]{color:white;background:var(--felt)}
+#names{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input,select{width:100%;margin-top:5px;border:1px solid #c7d2c8;border-radius:10px;padding:11px 9px;background:#fff;font-size:16px;font-weight:400}
+input:focus{border-color:#41846b}
+.muted{color:var(--muted);font-size:14px}
+.row{padding:12px 0;border-bottom:1px solid #d5d9d2;gap:12px}
+.row>div:first-child{overflow-wrap:anywhere;flex:1}
+.row>div:last-child{text-align:right}
+.players{flex-wrap:wrap;margin:8px -3px 15px}
+.player{border:1px solid #cbd6cc;font-size:13px;border-radius:9px;margin:3px;padding:5px 9px;overflow-wrap:anywhere}
+.player.on{border-color:var(--ink);background:#e2eee5}
+.player.out{opacity:.68}
+.controls,.hand,.stacks{justify-content:center;flex-wrap:wrap}
+.controls{margin:11px -4px 0}
+.controls button{margin:4px;flex:auto}
+.controls .suit{flex:1 0 40%}
+.red{color:#af2530;fill:#af2530}
+.card{display:block;width:100%;overflow:visible;filter:drop-shadow(0 3px 2px #031d2140)}
+.table{padding:17px 7px 12px}
+.stacks>div{margin:0 4%;min-width:84px;font-size:13px;color:#fbe2aa}
+.stacks svg{width:min(18vw,82px);margin:7px auto 9px}
+.stacks>div:first-child svg{transform:rotate(-4deg)}
+.stacks .deck{box-shadow:0 2px #ddd6c9,0 4px #fff,0 6px #b1aa9b;border-radius:8%}
+.stacks .pulled svg{outline:3px solid var(--gold);border-radius:7px}
+.status{color:#fff8db;margin:7px auto 16px;font-size:15px;line-height:1.35}
+.hand{margin:6px auto 0}
+.hand button,.hand .still{position:relative;padding:0;width:min(16vw,80px);margin:5px 1%;border:0;background:transparent;min-height:0;border-radius:8%}
+.hand button{box-shadow:0 0 0 2px #ffdc8a}
+.hand button:hover{transform:translateY(-4px)}
+.hand .dim{opacity:.66}
+.hand .fresh{box-shadow:0 0 0 3px #8df1c8}
+.hand.big button,.hand.big .still{width:min(12vw,60px)}
+.hand.huge button,.hand.huge .still{width:min(10vw,50px)}
+.hint{margin:12px 0 0;text-align:center;font-size:15px}
+details{margin-top:12px;border-top:1px solid #d0dad1;line-height:1.5}
+summary{cursor:pointer;padding:12px 0;font-weight:650}
+details p,details li{font-size:15px}
+ol{margin:0;padding-left:22px}
+.alert{color:#a72929;min-height:0}
+.alert:empty{display:none}
+#screen{outline:none}
+@media(max-width:410px){h1{font-size:38px}.stacks>div{min-width:66px;margin:0 3%}.cover{padding:29px 12px}.table{padding-inline:5px}.controls button{padding-inline:10px}header{height:50px}.hand button,.hand .still{margin:5px .95%}}
+</style></head>
+<body><header><a href="../index.html" id="rules">← Spilleregler</a><strong>OLSEN</strong><button class="link" id="menu">Hjælp</button></header>
+<main><div id="screen" tabindex="-1"></div><p id="message" role="alert" class="alert"></p></main>
+<script>
+(function(){'use strict';
+// Olsen. No DOM, clock, persistence or ambient randomness.
+// Card IDs use rank then suit, e.g. AS, 10H, 5D. Deck top is the end.
+const suits = ['H','D','S','C']         
+                                       
+const ranks = ['A','2','3','4','5','6','7','8','9','10','J','Q','K']         
+                                       
+                                   
+const deck = suits.flatMap(s=>ranks.map(r=>(r+s)        ))
+const rank = (c     )=>c.slice(0,-1)        
+const suit = (c     )=>c.slice(-1)        
+const value = (c     )=>rank(c)==='8'?25:ranks.indexOf(rank(c))+1
+                                 
+                   
+                                                                                                   
+                           
+                                  
+                                 
+                    
+                                                                               
+                          
+                          
+                                                                                                
+                                                                                     
+                     
+                                                                                      
+                                                                                   
+                                                                                   
+ 
+const top=(g      )=>g.discards[g.discards.length-1]
+const current=(g      )=>g.players[g.turn]
+const alive=(g      )=>g.players.filter(p=>p.lives>=0)
+const active=(g      )=>alive(g).filter(p=>!p.escaped)
+const isCombo=(r     )=>r==='K'||r==='A'
+const available=(g      )=>g.stock.length+g.discards.length-1+g.aside.length
+const canEscape=(g      )=>active(g).length>=3 && current(g).eligible && current(g).hand.includes('3S')
+const cost=(c     )        =>c==='5D'?5:rank(c)==='2'?2:0
+function log(g      ,msg       ){g.log=[msg,...g.log].slice(0,8)}
+function nextSeat(g      ,from       ,includeEscaped=false){
+ for(let d=1;d<=g.players.length;d++){
+  const i=(from+d)%g.players.length,p=g.players[i]
+  if(p.lives>=0 && (includeEscaped||!p.escaped))return i
+ }
+ throw Error('No eligible seat')
+}
+function shuffle(g      ){
+ for(let i=g.stock.length-1;i>0;i--){
+  let x=g.seed
+  x^=x<<13;x^=x>>>17;x^=x<<5;g.seed=x>>>0
+  const j=Math.floor((g.seed/4294967296)*(i+1))
+  ;[g.stock[i],g.stock[j]]=[g.stock[j],g.stock[i]]
+ }
+}
+function take(g      )                {
+ if(!g.stock.length){
+  if(!available(g))return
+  g.stock=g.discards.splice(0,g.discards.length-1).concat(g.aside)
+  g.aside=[]
+  shuffle(g)
+  log(g,'Trækbunken er blandet på ny.')
+ }
+ return g.stock.pop()
+}
+function deal(g      ){
+ if(g.round)g.dealer=nextSeat(g,g.dealer,true)
+ g.round++;g.turn=nextSeat(g,g.dealer,true)
+ g.stock=[...deck];g.discards=[];g.aside=[];g.results=[];g.closer=null;g.log=[]
+ g.passes=0;g.opening=true;shuffle(g)
+ for(const p of g.players){p.hand=[];p.escaped=false;p.eligible=false}
+ for(let k=0;k<5;k++)for(let d=1;d<=g.players.length;d++){
+  const p=g.players[(g.dealer+d)%g.players.length]
+  if(p.lives>=0)p.hand.push(g.stock.pop() )
+ }
+ for(const p of alive(g))p.eligible=p.hand.includes('3S')&&alive(g).length>=3
+ const card=g.stock.pop() 
+ g.discards=[card];g.effective=rank(card)==='8'?null:suit(card);g.penalty=cost(card)
+ g.phase={kind:'handoff'}
+ log(g,g.players[g.dealer].name+' har givet kort.')
+}
+function createGame(names         ,seed       ,dealer=0)      {
+ names=names.map(n=>n.trim())
+ if(names.length<2||names.length>6||names.some(n=>!n)||new Set(names.map(n=>n.toLowerCase())).size!==names.length)throw Error('Vælg 2–6 forskellige spillernavne.')
+ if(!Number.isInteger(dealer)||dealer<0||dealer>=names.length)throw Error('Ugyldig kortgiver')
+ const players=names.map(name=>({name,lives:3,hand:[],escaped:false,eligible:false}))
+ const g      ={players,seed:(seed>>>0)||1,round:0,turn:0,dealer,stock:[],discards:[],aside:[],phase:{kind:'handoff'},penalty:0,effective:null,passes:0,opening:false,results:[],closer:null,log:[]}
+ deal(g);return g
+}
+function matches(g      ,c     ){
+ const r=rank(top(g))
+ return isCombo(r)||rank(c)==='8'||rank(c)===r||suit(c)===g.effective
+}
+const plays=(hand       )         =>hand.map(card=>({type:'play',card}))
+function legal(g      )         {
+ const p=current(g), phase=g.phase, options         =[]
+ switch(phase.kind){
+  case 'handoff':return [{type:'show'}]
+  case 'openingSuit':case 'chooseSuit':return suits.map(suit=>({type:'suit',suit}))
+  case 'normal':
+   if(canEscape(g))options.push({type:'escape'})
+   options.push(...plays(p.hand.filter(c=>matches(g,c))))
+   if(available(g)>0)options.push({type:'draw'})
+   return options.length?options:[{type:'pass'}]
+  case 'drawn':
+   if(phase.card==='3S'&&active(g).length>=3)options.push({type:'escape'})
+   if(matches(g,phase.card))options.push({type:'play',card:phase.card})
+   return [...options,{type:'keep'}]
+  case 'combo':return plays(p.hand)
+  case 'penalty':
+   if(canEscape(g))options.push({type:'escape'})
+   options.push(...plays(p.hand.filter(c=>g.penalty===5?c==='5H':g.penalty<8&&rank(c)==='2')))
+   return [...options,{type:'accept'}]
+  case 'received':return [{type:'ack'}]
+  case 'announce':return [{type:'announce'}]
+  case 'roundOver':return [{type:'deal'}]
+  case 'finished':return []
+ }
+}
+function settle(g      ,closer            ){
+ g.closer=closer;g.penalty=0
+ const rows=g.players.flatMap((p,player)=>p.lives<0?[]:[{
+  player,points:p.escaped?null:p.hand.reduce((n,c)=>n+value(c),0),lost:false,before:p.lives
+ }])
+ const high=Math.max(...rows.filter(r=>r.player!==closer).map(r=>r.points??-1))
+ for(const row of rows){
+  row.lost=row.player!==closer&&row.points!==null&&row.points===high
+  if(row.lost)g.players[row.player].lives--
+ }
+ g.results=rows
+ g.phase={kind:alive(g).length<=1?'finished':'roundOver'}
+}
+function advance(g      ){
+ if(g.passes>=active(g).length){settle(g,null);return}
+ g.turn=nextSeat(g,g.turn);g.phase={kind:'handoff'}
+}
+function end(g      ){
+ if(current(g).hand.length===1)g.phase={kind:'announce'}
+ else advance(g)
+}
+function play(g      ,c     ){
+ const phase=g.phase,p=current(g),r=rank(c)
+ if(phase.kind!=='drawn')p.hand.splice(p.hand.indexOf(c),1)
+ p.eligible=false;g.discards.push(c);g.effective=suit(c);g.passes=0
+ log(g,p.name+' lagde '+label(c)+'.')
+ // The last card closes before any effect, even when countering.
+ if(!p.hand.length){settle(g,g.turn);return}
+ if(phase.kind==='penalty'){
+  g.penalty=g.penalty===5?0:(g.penalty+2)           
+ }else if(r==='8'){
+  g.effective=null;g.phase={kind:'chooseSuit'};return
+ }else if((r==='K'||r==='A')&&(phase.kind!=='combo'||phase.previous!==r)){
+  g.phase={kind:'combo',previous:r};return
+ }else g.penalty=cost(c)
+ end(g)
+}
+const symbols={H:'♥',D:'♦',S:'♠',C:'♣'}
+const suitNames={H:'hjerter',D:'ruder',S:'spar',C:'klør'}
+const shortRank=(c     )=>({A:'E',J:'Kn',Q:'D'}                                )[rank(c)]||rank(c)
+const label=(c     )=>symbols[suit(c)]+shortRank(c)
+function allowed(g      ,a       ){
+ return legal(g).some(b=>b.type===a.type&&(!('card' in b)||('card' in a&&b.card===a.card))&&(!('suit' in b)||('suit' in a&&b.suit===a.suit)))
+}
+function step(state      ,a       )      {
+ if(!allowed(state,a))throw Error('Ulovligt træk: '+a.type+' / '+state.phase.kind)
+ const g      =JSON.parse(JSON.stringify(state)),p=current(g)
+ switch(a.type){
+  case 'deal':deal(g);break
+  case 'show':
+   g.phase={kind:g.opening&&!g.effective?'openingSuit':g.penalty?'penalty':'normal'}
+   g.opening=false;break
+  case 'draw':
+   p.eligible=false;g.passes=0;g.phase={kind:'drawn',card:take(g) };break
+  case 'keep':
+   if(g.phase.kind!=='drawn')throw Error('Missing draw')
+   p.hand.push(g.phase.card);log(g,p.name+' trak et kort.');end(g);break
+  case 'play':play(g,a.card);break
+  case 'suit':
+   g.effective=a.suit;log(g,p.name+' valgte '+suitNames[a.suit]+'.')
+   if(g.phase.kind==='openingSuit')g.phase={kind:'normal'}
+   else end(g)
+   break
+  case 'escape':
+   if(g.phase.kind==='drawn')p.hand.push(g.phase.card)
+   g.aside.push(...p.hand);p.hand=[];p.eligible=false;p.escaped=true
+   g.penalty=0;g.passes=0
+   log(g,p.name+' viste ♠3 og er videre.');advance(g);break
+  case 'accept':{
+   const cards       =[]
+   p.eligible=false;g.passes=0
+   for(let i=0;i<g.penalty;i++){
+    const c=take(g);if(!c)break
+    cards.push(c);p.hand.push(c)
+    if(c==='3S'&&active(g).length>=3)p.eligible=true
+   }
+   g.penalty=0;g.phase={kind:'received',cards}
+   log(g,p.name+' tog '+cards.length+' strafkort.');break
+  }
+  case 'ack':end(g);break
+  case 'announce':log(g,p.name+' sagde Olsen!');advance(g);break
+  case 'pass':g.passes++;log(g,p.name+' måtte passe.');end(g);break
+ }
+ return g
+}
+
+if(location.protocol==='file:')document.querySelector('#rules').href='https://jesperbergendorff.dk/olsen/'
+const $=s=>document.querySelector(s)
+const root=$('#screen'),menu=$('#menu')
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const key='olsen.local.v1'
+let game=null,hidden=false,storageOK=true,actions=[],playerCount=3
+function save(){
+ try{if(game)localStorage.setItem(key,JSON.stringify(game));else localStorage.removeItem(key)}
+ catch{storageOK=false}
+}
+try{
+ const stored=localStorage.getItem(key)
+ if(stored){game=JSON.parse(stored);hidden=true;legal(game)}
+}catch{storageOK=false;game=null}
+function card(c){
+ const r=rank(c),s=suit(c),ink='HD'.includes(s)?'#b52737':'#142c29'
+ const text=(x,y,n,t)=>'<text x="'+x+'" y="'+y+'" font-size="'+n+'">'+t+'</text>'
+ const pip=(x,y,n=22)=>text(x,y+n*.33,n,symbols[s])
+ let middle=''
+ if(r==='A')middle=pip(50,71,65)
+ else if('KQJ'.includes(r)){
+  middle='<path d="M25 51L39 61L50 40L61 61L75 51L68 78H32Z M32 82H68V87H32Z" fill="#be882d"/>'+pip(50,103,30)
+ }else{
+  const n=Number(r)
+  if(n<=3)for(const y of n===2?[41,101]:[34,71,108])middle+=pip(50,y,29)
+  else{
+   for(const x of [34,66])for(const y of n<6?[26,116]:n<9?[26,71,116]:[26,56,86,116])middle+=pip(x,y)
+   for(const y of ({5:[71],7:[48],8:[48,94],9:[71],10:[41,101]})[n]||[])middle+=pip(50,y)
+  }
+ }
+ const corner=text(15,22,shortRank(c).length===2?17:21,shortRank(c))+pip(15,34,18)
+ return '<svg class="card" role="img" aria-label="'+label(c)+'" viewBox="0 0 100 142" fill="'+ink+'" text-anchor="middle" font-family="Georgia,DejaVu Serif,serif" font-weight="bold"><rect x=".6" y=".6" width="98.8" height="140.8" rx="8" fill="#fffefa" stroke="#cbc7b9"/>'+corner+'<g transform="rotate(180 50 71)">'+corner+'</g>'+middle+'</svg>'
+}
+const back=`<svg class="card deck" role="img" aria-label="Kort med bagsiden op" viewBox="0 0 100 142"><defs><pattern id="weave" width="12" height="16" patternUnits="userSpaceOnUse"><rect width="12" height="16" fill="#233e64"/><path d="M6 0L12 8 6 16 0 8Z" fill="#233e64" stroke="#7993ae" stroke-width=".8"/></pattern></defs><rect width="100" height="142" fill="ivory" rx="8"/><rect x="5" y="5" width="90" height="132" rx="5" fill="url(#weave)"/><rect x="9" y="9" width="82" height="124" rx="3" stroke="#f4d395" fill="none"/><path d="M50 33L78 71 50 109 22 71Z" fill="#233e64" stroke="#f4d395" stroke-width="2"/><text x="50" y="83" font-size="36" fill="#f4d395" text-anchor="middle">♠</text></svg>`
+const lives=p=>p.lives<0?'Ude':p.lives===0?'Gratistrunden':p.lives===1?'1 mønt':p.lives+' mønter'
+const help=`<details id="help"><summary>Sådan spiller I</summary><p>Del én enhed. Giv den videre med skjult hånd. Den næste spiller trykker først, når de andre kigger væk.</p><p>Tryk på et kort med guldkant for at spille det. Følg kulør eller værdi, eller træk ét kort. En 8’er skifter kulør. Efter en konge eller et es skal du spille et ekstra kort. Skift mellem de to for at fortsætte.</p><p>En 2’er giver to strafkort. Send straffen videre med en ny 2’er. ♦5 giver fem og pareres med ♥5. Vis ♠3 ved første lejlighed for at slippe videre, også mod en straf. Det gælder kun med mindst tre aktive spillere.</p><p>Sig »Olsen«, når du slutter med ét kort. Flest point taber en mønt. Uden mønter spiller du på gratistrunden. Taber du igen, er du ude.</p></details>`
+function setup(){
+ menu.textContent='Hjælp'
+ const old=Array.from(document.querySelectorAll('#names input'),e=>e.value)
+ root.innerHTML=`<div class="panel"><div class="felt hero"><small>Lokalt spil · Én enhed</small><h1>Olsen</h1><div class="fan">${card('3S')+card('AH')+card('KC')}</div><p>Spil på skift. Giv skærmen videre mellem turene.</p></div>
+ <form class="setup"><label>Antal spillere</label><div class="flex" id="count">${[2,3,4,5,6].map(n=>'<button type="button" data-count="'+n+'" aria-pressed="'+(n===playerCount)+'">'+n+'</button>').join('')}</div>
+ <div id="names">${Array.from({length:playerCount},(_,i)=>'<label>Spiller '+(i+1)+'<input autocomplete="off" maxlength="24" placeholder="Navn" value="'+esc(old[i]||'')+'"></label>').join('')}</div>
+ <button class="primary wide">Giv kort</button><p class="muted">Fem kort og tre mønter hver. Første spiller giver kort. Næste spiller starter.</p></form>${help}</div>`
+ $('form').onsubmit=e=>{
+  e.preventDefault()
+  const names=Array.from(document.querySelectorAll('#names input'),(el,i)=>el.value.trim()||'Spiller '+(i+1))
+  try{game=createGame(names,crypto.getRandomValues(new Uint32Array(1))[0]);hidden=false;save();render()}
+  catch(err){$('#message').textContent=err.message}
+ }
+}
+function button(type,text,cls='primary'){
+ const i=actions.findIndex(a=>a.type===type)
+ return i<0?'':'<button class="'+cls+'" data-index="'+i+'">'+text+'</button>'
+}
+function publicSeats(){
+ return '<div class="players">'+game.players.map((p,i)=>'<div class="player '+(p.escaped||p.lives<0?'out':i===game.turn?'on':'')+'">'+esc(p.name)+' · '+(p.escaped?'Videre':p.lives<0?'Ude':p.hand.length+' kort · '+lives(p))+'</div>').join('')+'</div>'
+}
+function history(){
+ return '<details><summary>Seneste træk</summary><ol>'+game.log.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol></details>'
+}
+function results(){
+ const g=game,done=g.phase.kind==='finished',winner=alive(g)[0]
+ const title=done?(winner?esc(winner.name)+' vinder!':'Alle er ude'):g.closer===null?'Runden er slut':esc(g.players[g.closer].name)+' lukker'
+ return `<div class="panel"><div class="felt cover"><small>Runde ${g.round} · ${done?'Spillet er slut':'Resultat'}</small><h1>${title}</h1></div>
+ ${g.results.map(r=>{
+   const p=g.players[r.player]
+   return '<div class="row"><div><strong>'+esc(p.name)+'</strong><br>'+ (r.points===null?'Videre med ♠3':g.closer===r.player?'Lukket':r.points+' point')+'</div><div>'+(r.lost?(p.lives<0?'Slået ud':'−1 mønt'):'Ingen betaling')+'<br>'+lives(p)+'</div></div>'
+ }).join('')}
+ ${done?'<button class="primary wide" data-end>Nyt spil</button>':button('deal','Giv kort til næste runde','primary wide')}${history()}</div>`
+}
+function render(){
+ $('#message').textContent=storageOK?'':'Automatisk lagring er ikke tilgængelig. Hold siden åben.'
+ if(!game){setup();return}
+ const g=game,p=current(g),ph=g.phase,k=ph.kind
+ actions=legal(g)
+ const result=k==='roundOver'||k==='finished'
+ menu.textContent=hidden||k==='handoff'||result?'Nyt spil':'Skjul hånd'
+ const cover=k==='handoff'||(hidden&&!result)
+ if(result)root.innerHTML=results()
+ else if(cover){
+  root.innerHTML=`<div class="panel"><div class="felt cover"><small>Runde ${g.round} · Giv enheden til</small><h1>${esc(p.name)}</h1><div class="fan">${back}</div><p>Kun du må se din hånd.</p>${k==='handoff'?button('show','Vis min hånd'): '<button class="primary" data-resume>Fortsæt min tur</button>'}</div>
+  <div class="row"><div>Kortgiver</div><strong>${esc(g.players[g.dealer].name)}</strong></div>${publicSeats()}${history()}${help}</div>`
+ }else{
+  const canPlay=actions.filter(a=>a.type==='play').length
+  const hints={
+   normal:canPlay?'Spil et kort med guldkant, eller træk ét.':'Du kan ikke følge. Træk et kort, hvis der er flere.',
+   openingSuit:'En 8’er starter runden. Vælg kulør, og tag så din tur.',
+   chooseSuit:'Vælg kulør til næste spiller.',
+   combo:'Spil ét kort mere. '+(ph.previous==='K'?'Et es':'En konge')+' forlænger kæden.',
+   drawn:'Det trukne kort er adskilt fra hånden. '+(canPlay?'Spil det nu, eller behold det.':'Du kan ikke spille det på bunken.'),
+   penalty:'Tag hele straffen, eller parér med et kort, du allerede har.',
+   received:'Du fik '+(ph.cards||[]).length+' strafkort. De nye kort har grøn kant. Din tur er slut.',
+   announce:'Du har ét kort tilbage. Sig »Olsen« højt, før du giver enheden videre.'
+  }
+  const status=g.penalty?'Straf · '+g.penalty+' kort':!g.effective?'Vælg kulør':k==='combo'?'Frit valg':isCombo(rank(top(g)))?'Konge eller es · Frit valg':'Kulør · '+suitNames[g.effective]
+  const hand=p.hand.map(c=>{
+    const i=actions.findIndex(a=>a.type==='play'&&a.card===c)
+    if(i>=0&&k!=='drawn')return '<button data-index="'+i+'" aria-label="Spil '+label(c)+'">'+card(c)+'</button>'
+    return '<div class="still '+(k==='received'&&ph.cards.includes(c)?'fresh':canPlay&&k!=='drawn'?'dim':'')+'">'+card(c)+'</div>'
+  }).join('')
+  const controls=button('escape','Vis ♠3 og gå videre')+button('draw','Træk ét kort',canPlay?'':'primary')+button('pass','Pas')+button('accept','Tag '+g.penalty+' strafkort','')+button('play',k==='drawn'?'Spil '+label(ph.card):'').repeat(k==='drawn'?1:0)+button('keep','Behold kortet','')+button('ack','Fortsæt')+button('announce','Jeg har sagt »Olsen«')+actions.map((a,i)=>a.type==='suit'?'<button class="suit '+('HD'.includes(a.suit)?'red':'')+'" data-index="'+i+'">'+symbols[a.suit]+' '+suitNames[a.suit]+'</button>':'').join('')
+  root.innerHTML=`<div class="flex"><h2>${esc(p.name)}</h2><small>Runde ${g.round}</small></div>${publicSeats()}
+  <div class="felt table"><div class="stacks"><div>Spillebunke${card(top(g))}</div><div>Trækbunke${back}</div>${k==='drawn'?'<div class="pulled">Trukket kort'+card(ph.card)+'</div>':''}</div>
+  <div class="status">${status}</div><small>Din hånd</small><div class="hand ${p.hand.length>18?'huge':p.hand.length>10?'big':''}">${hand}</div></div>
+  <p class="hint" role="status">${hints[k]}${actions.some(a=>a.type==='escape')?' Vis ♠3 nu, hvis du vil bruge dens evne.':''}</p>
+  <div class="controls">${controls}</div>${history()}${help}`
+ }
+ root.focus({preventScroll:true});window.scrollTo(0,0)
+}
+function endGame(){
+ if(game.phase.kind!=='finished'&&!confirm('Afslut det igangværende spil?'))return
+ playerCount=game.players.length;game=null;hidden=false;save();render()
+}
+menu.onclick=()=>{
+ if(!game){$('#help').open=true;$('#help').scrollIntoView();return}
+ if(hidden||['handoff','roundOver','finished'].includes(game.phase.kind))endGame()
+ else{hidden=true;render()}
+}
+root.addEventListener('click',e=>{
+ const btn=e.target.closest('button');if(!btn)return
+ if(btn.hasAttribute('data-count')){playerCount=Number(btn.dataset.count);setup();return}
+ if(btn.hasAttribute('data-end')){endGame();return}
+ if(btn.hasAttribute('data-resume')){hidden=false;render();return}
+ if(!btn.hasAttribute('data-index'))return
+ const action=actions[Number(btn.dataset.index)]
+ game=step(game,action);hidden=false;save();render()
+})
+function cover(){
+ if(game&&!['handoff','roundOver','finished'].includes(game.phase.kind)){hidden=true;render()}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cover()})
+window.addEventListener('pagehide',cover)
+render()
+
+})();
+</script>
+</body></html>

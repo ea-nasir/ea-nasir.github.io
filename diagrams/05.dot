@@ -1,0 +1,14 @@
+digraph G {
+ graph [bgcolor="transparent",pad=.15,ranksep=.42,nodesep=.28]
+ node [shape=box,style="filled,rounded",fontname="DejaVu Sans",fontsize=13,color="#b6cec4",fillcolor="#edf5ef",fontcolor="#104837",margin=".15,.09"]
+ edge [fontname="DejaVu Sans",fontsize=11,color="#598578",fontcolor="#355951",arrowsize=.65]
+ n0 [label="drawn" fillcolor="#104837" fontcolor="white"]
+n1 [label="Resolve play"]
+n0 -> n1 [label="legal match"]
+n2 [label="Add to hand"]
+n0 -> n2 [label="keep"]
+n3 [label="End check"]
+n2 -> n3 [label=""]
+n4 [label="Escape"]
+n0 -> n4 [label="♠3 and 3+ active"]
+}
