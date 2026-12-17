@@ -117,38 +117,8 @@ ol{margin:0;padding-left:22px}
 .mode button{flex:1;background:transparent;border:0;padding:10px 4px}
 .mode button[aria-pressed=true]{background:var(--felt);color:white}
 #form-error:not(:empty){margin-top:10px;font-size:14px}
-
-body{background:#faf8f1}
-.game-nav{display:none}
-.setting .game-nav{display:flex;align-items:center;justify-content:space-between;margin:0 auto;width:90%;max-width:740px;height:76px}
-.setting .game-nav a{min-height:44px;display:inline-flex;align-items:center;color:#104a3e;text-decoration:none;font-size:15px;font-weight:600}
-.setting .game-nav .home-link{font:600 22px Georgia,serif;letter-spacing:-.7px}
-.home-link span{font-size:23px;background:#104a3e;color:#ffe2a1;border-radius:10px;width:34px;height:34px;display:grid;place-items:center;margin-right:10px}
-.setting header{display:none}
-.setting main{max-width:530px;width:90%}
-.setting .panel{display:flex;flex-direction:column}
-.setting .hero{display:flex;align-items:center;text-align:left;justify-content:space-between;padding:27px 28px;position:relative;overflow:hidden}
-.setting .hero:before{content:"";position:absolute;inset:7px;pointer-events:none;border:1px solid #ebd29459;border-radius:15px}
-.setting .hero h1{font-size:clamp(34px,7vw,46px);margin-top:5px}
-.setting .hero .fan{margin:0 6px 0 0;width:30%;flex:none}
-.setting .fan svg{width:45%}
-.setting .hero .fan svg:first-child{transform:translateX(42%) rotate(-18deg)}
-.setting .hero .fan svg:last-child{transform:translateX(-42%) rotate(18deg)}
-.setup{padding:20px 0}
-.setup label{font-size:15px}
-.setup input{border-radius:11px;padding:13px}
-.setup .primary{min-height:51px}
-.setup .muted{margin-top:13px;line-height:1.55}
-.setup-links{border-top:1px solid #d5d9d2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
-.setup-links a{font-size:15px;font-weight:600;color:#104a3e;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-.setup-links a:hover,.game-nav a:hover{text-decoration:underline}
-.setting .setup-links .online-link{padding:0;background:transparent;border:none;margin:0}
-.setting .setup-links a:first-child:after{content:" →";margin-left:7px}
-.setting details{margin:0}
-@media(max-width:500px){.setting .hero{padding:23px 20px}.setting .game-nav{height:63px}.setting .game-nav .home-link{font-size:20px}.home-link span{font-size:20px;width:28px;height:28px}.setup-links a{font-size:14px}.setting .hero small{font-size:10px}}
-@media(max-width:365px){.setting .hero h1{font-size:30px}.setting .hero .fan{width:27%}}
 </style></head>
-<body class="setting"><div class="game-nav"><a href="../../" class="home-link"><span aria-hidden="true">♠</span> Forside</a><a href="../vindere.html">Vindere</a></div><header><a href="../index.html" id="rules">← Spilleregler</a><strong>OLSEN</strong><button class="link" id="menu">Hjælp</button></header>
+<body><header><a href="../index.html" id="rules">← Spilleregler</a><strong>OLSEN</strong><button class="link" id="menu">Hjælp</button></header>
 <main><div id="screen" tabindex="-1"></div><p id="message" role="alert" class="alert"></p></main>
 <script>
 (function(){'use strict';
@@ -479,13 +449,12 @@ try{
 }catch{storageOK=false;game=null}
 const help=`<details id="help"><summary>Sådan spiller I</summary><p>Del én enhed. Giv den videre med skjult hånd. Den næste spiller trykker først, når de andre kigger væk.</p><p>Tryk på et kort med guldkant for at spille det. Følg kulør eller værdi, eller træk ét kort. En 8’er skifter kulør. Efter en konge eller et es skal du spille et ekstra kort. Skift mellem de to for at fortsætte.</p><p>En 2’er giver to strafkort. Send straffen videre med en ny 2’er. ♦5 giver fem og pareres med ♥5. Vis ♠3 ved første lejlighed for at slippe videre, også mod en straf. Det gælder kun med mindst tre aktive spillere.</p><p>Sig »Olsen«, når du slutter med ét kort. Flest point taber en mønt. Uden mønter spiller du på gratistrunden. Taber du igen, er du ude.</p></details>`
 function setup(){
- document.body.classList.add('setting')
  menu.textContent='Hjælp'
  const old=Array.from(document.querySelectorAll('#names input'),e=>e.value)
- root.innerHTML=`<div class="panel"><div class="felt hero"><div><small>Olsen · 2–6 spillere</small><h1>På én enhed</h1></div><div class="fan">${card('3S')+card('AH')+card('KC')}</div></div>
- <form class="setup"><label>Antal spillere</label><div class="flex" id="count">${[2,3,4,5,6].map(n=>'<button type="button" data-count="'+n+'" aria-pressed="'+(n===playerCount)+'">'+n+'</button>').join('')}</div>
+ root.innerHTML=`<div class="panel"><div class="felt hero"><small>Lokalt spil · Én enhed</small><h1>Olsen</h1><div class="fan">${card('3S')+card('AH')+card('KC')}</div><p>Spil på skift. Giv skærmen videre mellem turene.</p></div>
+ <a class="online-link" href="./online/">Spil online <span>Hver sin enhed →</span></a><form class="setup"><label>Antal spillere</label><div class="flex" id="count">${[2,3,4,5,6].map(n=>'<button type="button" data-count="'+n+'" aria-pressed="'+(n===playerCount)+'">'+n+'</button>').join('')}</div>
  <div id="names">${Array.from({length:playerCount},(_,i)=>'<label>Spiller '+(i+1)+'<input autocomplete="off" maxlength="24" placeholder="Navn" value="'+esc(old[i]||'')+'"></label>').join('')}</div>
- <button class="primary wide">Giv kort</button><p class="muted">Sid i den rækkefølge, I vil spille i. Første spiller giver kort, og den næste starter. Giv enheden videre efter hver tur.</p></form><div class="setup-links"><a class="online-link" href="../online/">Spil online</a><a href="${esc($('#rules').href)}">Spilleregler</a></div>${help}</div>`
+ <button class="primary wide">Giv kort</button><p class="muted">Fem kort og tre mønter hver. Første spiller giver kort. Næste spiller starter.</p></form>${help}</div>`
  $('form').onsubmit=e=>{
   e.preventDefault()
   const names=Array.from(document.querySelectorAll('#names input'),(el,i)=>el.value.trim()||'Spiller '+(i+1))
@@ -499,7 +468,6 @@ function render(){
  $('header strong').textContent=game?'Runde '+game.round:'OLSEN'
  $('#message').textContent=storageOK?'':'Automatisk lagring er ikke tilgængelig. Hold siden åben.'
  if(!game){setup();return}
- document.body.classList.remove('setting')
  const g=game,p=current(g),ph=g.phase,k=ph.kind
  actions=legal(g)
  const result=k==='roundOver'||k==='finished'
