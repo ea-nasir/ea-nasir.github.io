@@ -1,0 +1,14 @@
+{
+ "name":"olsen-rooms",
+ "main":"server/worker.ts",
+ "compatibility_date":"2025-11-15",
+ "workers_dev":true,
+ "preview_urls":false,
+ "vars":{"ORIGINS":"https://jesperbergendorff.dk,https://www.jesperbergendorff.dk"},
+ "durable_objects":{"bindings":[{"name":"ROOMS","class_name":"OlsenRoom"}]},
+ "migrations":[{"tag":"v1","new_sqlite_classes":["OlsenRoom"]}],
+ "ratelimits":[
+  {"name":"CREATE","namespace_id":"4101","simple":{"limit":12,"period":60}},
+  {"name":"JOIN","namespace_id":"4102","simple":{"limit":90,"period":60}}
+ ]
+}

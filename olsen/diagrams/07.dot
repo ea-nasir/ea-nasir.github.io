@@ -1,0 +1,18 @@
+digraph G {
+ graph [bgcolor="transparent",pad=.15,ranksep=.42,nodesep=.28]
+ node [shape=box,style="filled,rounded",fontname="DejaVu Sans",fontsize=13,color="#b6cec4",fillcolor="#edf5ef",fontcolor="#104837",margin=".15,.09"]
+ edge [fontname="DejaVu Sans",fontsize=11,color="#598578",fontcolor="#355951",arrowsize=.65]
+ n0 [label="First chain card" fillcolor="#104837" fontcolor="white"]
+n1 [label="After ace"]
+n0 -> n1 [label="ace"]
+n2 [label="After king"]
+n0 -> n2 [label="king"]
+n1 -> n2 [label="king"]
+n2 -> n1 [label="ace"]
+n3 [label="End check"]
+n1 -> n3 [label="ace"]
+n2 -> n3 [label="king"]
+n4 [label="Resolve other card"]
+n1 -> n4 [label="other"]
+n2 -> n4 [label="other"]
+}
